@@ -1,256 +1,148 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexus Hub — Menu Utama</title>
+<title>LAMIDD HUB — Panduan Growtopia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},
+colors:{space:{950:'#070b14',900:'#0d1424',850:'#131d33',800:'#1a2742'}}}}};
+</script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-body{margin:0;min-height:100vh;font-family:'Inter',system-ui,sans-serif;color:#f8fafc;overflow-x:hidden;
-background:radial-gradient(circle at 15% 12%,rgba(16,185,129,.14),transparent 36%),
-radial-gradient(circle at 85% 18%,rgba(56,189,248,.14),transparent 38%),
-radial-gradient(circle at 50% 92%,rgba(245,158,11,.10),transparent 45%),#090d16}
-.glass{background:rgba(17,24,39,.72);backdrop-filter:blur(16px);border:1px solid rgba(148,163,184,.16);
-transition:transform .28s,border-color .28s,box-shadow .28s}
-.glass:hover{transform:translateY(-4px)}
-.card-img{transition:transform .45s}.glass:hover .card-img{transform:scale(1.04)}
-.c1:hover{border-color:rgba(52,211,153,.55);box-shadow:0 20px 44px -16px rgba(16,185,129,.28)}
-.c2:hover{border-color:rgba(34,211,238,.55);box-shadow:0 20px 44px -16px rgba(34,211,238,.26)}
-.c3:hover{border-color:rgba(251,191,36,.55);box-shadow:0 20px 44px -16px rgba(245,158,11,.26)}
-.c4:hover{border-color:rgba(251,113,133,.55);box-shadow:0 20px 44px -16px rgba(244,63,94,.28)}
+body{font-family:'Inter',system-ui,sans-serif}
+.glass{background:rgba(13,20,36,.85);backdrop-filter:blur(12px)}
+html:not(.dark) .glass{background:rgba(255,255,255,.9)}
 </style>
 </head>
-<body class="antialiased">
-<div class="min-h-screen flex flex-col">
+<body class="bg-space-950 text-slate-100 antialiased min-h-screen">
 
-<header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/75 backdrop-blur-md">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-<button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group">
-<span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400/20 via-cyan-400/20 to-amber-400/20 border border-slate-700/80 flex items-center justify-center text-emerald-300"><i data-lucide="layout-grid" class="w-4 h-4"></i></span>
-<span><span class="block text-sm font-semibold text-slate-50 group-hover:text-emerald-300">Menu Utama</span>
-<span class="block text-[11px] text-slate-400">Startopia · Surgery · Fishing · Crime</span></span>
+<header class="sticky top-0 z-40 glass border-b border-slate-800/80">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+<button onclick="showView('menu')" class="flex items-center gap-2.5 font-bold text-base sm:text-lg">
+<span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+<span>LAMIDD <span class="text-cyan-400">HUB</span></span>
 </button>
-<nav class="hidden md:flex items-center gap-1.5">
-<button data-nav="home" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium">Beranda</button>
-<button data-nav="startopia" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium">1. Startopia</button>
-<button data-nav="surgery" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium">2. Surgery</button>
-<button data-nav="fishing" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium">3. Fishing</button>
-<button data-nav="crime" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium">4. Crime</button>
-</nav>
-<div class="flex items-center gap-2">
-<span id="statusChip" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-slate-900/90 border border-slate-800 text-slate-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Siap</span>
-<button id="resetSessionBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200">Reset</button>
-</div>
+<button id="theme-toggle" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-700/80 bg-space-850">
+<span id="theme-label">Mode Terang</span></button>
 </div>
 </header>
 
-<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
-<!-- HOME -->
-<section id="view-home" class="space-y-8">
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-<div class="space-y-2 max-w-2xl">
-<p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Pusat Kontrol Modul</p>
-<h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Pilih Modul Utama</h1>
-<p class="text-sm sm:text-base text-slate-400">Akses cepat ke empat mode simulasi: terraformasi bioma di Startopia, presisi ruang operasi di Surgery, sesi memancing di Fishing, dan investigasi forensik di Crime.</p>
-</div>
-<div class="flex items-center gap-2 text-xs text-slate-400"><span>Pintasan:</span>
-<kbd class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200">1</kbd>
-<kbd class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200">2</kbd>
-<kbd class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200">3</kbd>
-<kbd class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200">4</kbd></div>
+<!-- MENU UTAMA -->
+<section id="view-menu" class="space-y-6">
+<div class="rounded-2xl border border-slate-800 p-6 sm:p-8 bg-gradient-to-br from-indigo-950/90 via-space-900 to-cyan-950/60">
+<h1 class="text-2xl sm:text-4xl font-extrabold text-white">Panduan Growtopia</h1>
+<p class="mt-2 text-sm sm:text-base text-slate-200">Pilih panduan yang mau dibuka.</p>
 </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="cards"></div>
+<div class="grid sm:grid-cols-2 gap-4">
+
+<!-- 01 STARTOPIA -->
+<article class="p-5 sm:p-6 rounded-2xl bg-space-900 border border-slate-800 space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold tracking-widest text-cyan-400">01 · STARTOPIA</span>
+<span class="text-2xl">🚀</span>
+</div>
+<h2 class="text-xl font-bold text-white">Startopia</h2>
+<p class="text-sm text-slate-300">Urutan alat tiap misi star voyage, external missions, rewards per sektor, dan Star Captain Role.</p>
+<p class="text-xs text-slate-400">Types of Missions · Rewards · Event</p>
+<button onclick="showView('startopia')" class="w-full px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm">Masuk Startopia →</button>
+</article>
+
+<!-- 02 SEGERA -->
+<article class="p-5 sm:p-6 rounded-2xl bg-space-900 border border-slate-800 space-y-3 opacity-70">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold tracking-widest text-slate-400">02 · SEGERA</span>
+<span class="text-2xl">🩺</span>
+</div>
+<h2 class="text-xl font-bold text-white">Surgery</h2>
+<p class="text-sm text-slate-300">Panduan surgery belum dibuat.</p>
+<p class="text-xs text-slate-400">Coming soon</p>
+<button disabled class="w-full px-4 py-2.5 rounded-xl bg-space-850 border border-slate-700 text-slate-400 font-semibold text-sm cursor-not-allowed">Belum Tersedia</button>
+</article>
+
+<!-- 03 SEGERA -->
+<article class="p-5 sm:p-6 rounded-2xl bg-space-900 border border-slate-800 space-y-3 opacity-70">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold tracking-widest text-slate-400">03 · SEGERA</span>
+<span class="text-2xl">🍳</span>
+</div>
+<h2 class="text-xl font-bold text-white">Cooking</h2>
+<p class="text-sm text-slate-300">Panduan cooking belum dibuat.</p>
+<p class="text-xs text-slate-400">Coming soon</p>
+<button disabled class="w-full px-4 py-2.5 rounded-xl bg-space-850 border border-slate-700 text-slate-400 font-semibold text-sm cursor-not-allowed">Belum Tersedia</button>
+</article>
+
+<!-- 04 CRIME -->
+<article class="p-5 sm:p-6 rounded-2xl bg-space-900 border border-slate-800 space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold tracking-widest text-rose-400">04 · CRIME</span>
+<span class="text-2xl">🦹</span>
+</div>
+<h2 class="text-xl font-bold text-white">Crime</h2>
+<p class="text-sm text-slate-300">Panduan villain, kartu counter, dan cara mengalahkan Supervillain.</p>
+<p class="text-xs text-slate-400">Villains · Supervillains · Event</p>
+<button onclick="showView('crime')" class="w-full px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-semibold text-sm">Masuk Crime →</button>
+</article>
+
+</div>
 </section>
 
-<!-- 1. STARTOPIA: panduan lengkap dari startopia.html -->
-<section id="view-startopia" class="hidden space-y-4">
-<div class="flex flex-wrap items-center justify-between gap-3">
-<div><span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Modul 01</span>
-<h2 class="text-2xl font-bold text-white">Startopia — Panduan Lengkap</h2></div>
-<button data-nav="home" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200">← Kembali ke Menu Utama</button>
+<!-- STARTOPIA -->
+<section id="view-startopia" class="hidden">
+<div class="flex items-center justify-between gap-3 mb-3">
+<h2 class="text-xl font-bold">Startopia</h2>
+<button onclick="showView('menu')" class="px-3 py-1.5 text-sm rounded-lg border border-slate-700 bg-space-850">← Menu Utama</button>
 </div>
-<div class="glass rounded-2xl overflow-hidden">
-<iframe src="startopia.html" title="Panduan Startopia Growtopia" class="w-full border-0"
-style="height:calc(100vh - 220px);min-height:560px" loading="lazy"></iframe>
-</div>
+<iframe src="Startopia.html" title="Panduan Startopia Growtopia" class="w-full border-0 rounded-xl" style="height:calc(100vh - 150px)"></iframe>
 </section>
 
-<!-- 2. SURGERY -->
-<section id="view-surgery" class="hidden space-y-6">
-<div class="flex flex-wrap items-center justify-between gap-3">
-<div><span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Modul 02</span>
-<h2 class="text-2xl font-bold text-white">Surgery — Operating Theater</h2></div>
-<button data-nav="home" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200">← Kembali ke Menu Utama</button>
+<!-- CRIME -->
+<section id="view-crime" class="hidden">
+<div class="flex items-center justify-between gap-3 mb-3">
+<h2 class="text-xl font-bold">Crime</h2>
+<button onclick="showView('menu')" class="px-3 py-1.5 text-sm rounded-lg border border-slate-700 bg-space-850">← Menu Utama</button>
 </div>
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-<div class="glass rounded-2xl p-5 space-y-4">
-<h3 class="text-sm font-semibold text-cyan-300">Monitor Vital</h3>
-<div class="grid grid-cols-2 gap-3">
-<div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800"><span class="block text-[11px] text-slate-400">Detak Jantung</span><span id="val-hr" class="text-xl font-bold text-cyan-300">72 bpm</span></div>
-<div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800"><span class="block text-[11px] text-slate-400">SpO2</span><span id="val-spo2" class="text-xl font-bold text-emerald-300">99%</span></div>
-</div>
-<div class="flex gap-2">
-<button id="btn-stabilize" type="button" class="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40">Stabilkan Vital</button>
-<button id="btn-sterilize" type="button" class="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Sterilisasi</button>
-</div></div>
-<div class="lg:col-span-2 glass rounded-2xl p-5 space-y-3">
-<div class="flex items-center justify-between"><h3 class="text-sm font-semibold text-white">Checklist Ruang Bedah</h3>
-<span id="surgery-status" class="px-2.5 py-0.5 rounded-full text-xs bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">Siap Operasi</span></div>
-<ul id="surgery-log" class="space-y-2 text-sm text-slate-300"></ul>
-</div></div>
-</section>
-
-<!-- 3. FISHING -->
-<section id="view-fishing" class="hidden space-y-6">
-<div class="flex flex-wrap items-center justify-between gap-3">
-<div><span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Modul 03</span>
-<h2 class="text-2xl font-bold text-white">Fishing — Coastal Pier</h2></div>
-<button data-nav="home" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200">← Kembali ke Menu Utama</button>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-<div class="glass rounded-2xl p-5 space-y-4">
-<h3 class="text-sm font-semibold text-amber-300">Perlengkapan Kail</h3>
-<div><label for="select-zone" class="block text-xs text-slate-400 mb-1">Zona Memancing</label>
-<select id="select-zone" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-900 border border-slate-700 text-slate-100">
-<option>Dermaga Pagi</option><option>Karang Senja</option><option>Palung Dalam</option></select></div>
-<button id="btn-cast" type="button" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40">Lempar Kail</button>
-</div>
-<div class="lg:col-span-2 glass rounded-2xl p-5 space-y-3">
-<div class="flex items-center justify-between"><h3 class="text-sm font-semibold text-white">Catatan Tangkapan</h3>
-<span id="fishing-count" class="px-2.5 py-0.5 rounded-full text-xs bg-amber-500/15 text-amber-300 border border-amber-400/30">0 Ikan</span></div>
-<ul id="fishing-log" class="space-y-2 text-sm text-slate-300"></ul>
-</div></div>
-</section>
-
-<!-- 4. CRIME -->
-<section id="view-crime" class="hidden space-y-6">
-<div class="flex flex-wrap items-center justify-between gap-3">
-<div><span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Modul 04</span>
-<h2 class="text-2xl font-bold text-white">Crime — Forensic Command</h2></div>
-<button data-nav="home" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200">← Kembali ke Menu Utama</button>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-<div class="glass rounded-2xl p-5 space-y-4">
-<h3 class="text-sm font-semibold text-rose-300">Unit Investigasi</h3>
-<div><label for="select-case" class="block text-xs text-slate-400 mb-1">Berkas Kasus</label>
-<select id="select-case" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-900 border border-slate-700 text-slate-100">
-<option>Kasus #104 — Pelabuhan</option><option>Kasus #208 — Stasiun</option><option>Kasus #312 — Arsip</option></select></div>
-<button id="btn-clue" type="button" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/40">Pindai Bukti Forensik</button>
-</div>
-<div class="lg:col-span-2 glass rounded-2xl p-5 space-y-3">
-<div class="flex items-center justify-between"><h3 class="text-sm font-semibold text-white">Log Investigasi</h3>
-<span id="crime-count" class="px-2.5 py-0.5 rounded-full text-xs bg-rose-500/15 text-rose-300 border border-rose-400/30">0 Bukti</span></div>
-<ul id="crime-log" class="space-y-2 text-sm text-slate-300"></ul>
-</div></div>
+<iframe src="Crime.html" title="Panduan Crime Growtopia" class="w-full border-0 rounded-xl" style="height:calc(100vh - 150px)"></iframe>
 </section>
 
 </main>
-</div>
 
-<div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-medium bg-slate-900/95 text-slate-100 border border-slate-700 shadow-xl opacity-0 pointer-events-none transition-all duration-200 translate-y-2"></div>
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-8 text-xs text-slate-500">
+LAMIDD HUB · Panduan Growtopia
+</footer>
 
 <script>
-const MODULES=[
-{id:'startopia',no:'01',cls:'c1',color:'emerald',img:'assets/startopia.jpg',title:'Startopia',
- desc:'Panduan lengkap Startopia: misi, alat, rating kapal, hadiah event, dan peran Star Captain.',
- summary:()=>'Panduan misi & alat lengkap'},
-{id:'surgery',no:'02',cls:'c2',color:'cyan',img:'assets/surgery.jpg',title:'Surgery',
- desc:'Pantau tanda vital pasien, sterilisasi ruang bedah, dan protokol tindakan.',
- summary:()=>`Detak ${state.surgery.hr} bpm · ${state.surgery.status}`},
-{id:'fishing',no:'03',cls:'c3',color:'amber',img:'assets/fishing.jpg',title:'Fishing',
- desc:'Pilih zona perairan, umpan, dan lempar kail untuk mencatat tangkapan.',
- summary:()=>`${state.fishing.catches.length} Tangkapan · ${state.fishing.zone}`},
-{id:'crime',no:'04',cls:'c4',color:'rose',img:'assets/crime.jpg',title:'Crime',
- desc:'Analisis bukti forensik, petunjuk TKP, dan status investigasi kasus.',
- summary:()=>`${state.crime.clues.length} Bukti · Investigasi`}
-];
-const fresh=()=>({activeView:'home',
- surgery:{hr:72,spo2:99,status:'Siap Operasi',logs:['Lengan robotik terkalibrasi dan siap digunakan.']},
- fishing:{zone:'Dermaga Pagi',catches:[]},
- crime:{caseFile:'Kasus #104 — Pelabuhan',clues:[]}});
-let state=fresh();
-const cluePool=[['SID-01','Sidik jari parsial pada gagang pintu'],['OPT-04','Rekaman CCTV 02:14 WIB terverifikasi'],
-['BAL-09','Selongsong logam di area dermaga'],['LOG-12','Manifest kapal terenkripsi']];
-const speciesPool=[['Kerapu Karang','2.4 kg'],['Tenggiri Perak','3.1 kg'],['Kakap Merah','1.8 kg'],['Barakuda Pagi','4.0 kg']];
-const $=id=>document.getElementById(id);
-const li=t=>`<li class="px-3 py-2 rounded-lg bg-slate-900/70 border border-slate-800">${t}</li>`;
-
-function showToast(msg){const t=$('toast');t.textContent=msg;
- t.classList.remove('opacity-0','translate-y-2');t.classList.add('opacity-100','translate-y-0');
- clearTimeout(window.__tt);window.__tt=setTimeout(()=>{t.classList.add('opacity-0','translate-y-2');
- t.classList.remove('opacity-100','translate-y-0')},2200)}
-function setView(v){state.activeView=['home','startopia','surgery','fishing','crime'].includes(v)?v:'home';render();window.scrollTo(0,0)}
-
-function renderCards(){
- $('cards').innerHTML=MODULES.map(m=>`
- <article class="glass ${m.cls} rounded-2xl overflow-hidden flex flex-col">
-  <div class="relative aspect-[4/3] overflow-hidden bg-slate-900">
-   <img src="${m.img}" alt="${m.title}" class="card-img w-full h-full object-cover">
-   <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
-   <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-950/80 text-${m.color}-300 border border-${m.color}-400/50">${m.no} · ${m.title}</span>
-  </div>
-  <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-   <div class="space-y-1.5"><h2 class="text-lg font-semibold text-white">${m.title}</h2>
-   <p class="text-sm text-slate-400">${m.desc}</p>
-   <div class="pt-2 text-xs text-${m.color}-300/90">${m.summary()}</div></div>
-   <button type="button" data-open="${m.id}" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-${m.color}-500/15 hover:bg-${m.color}-500/25 text-${m.color}-200 border border-${m.color}-400/35 flex items-center justify-center gap-2">
-   <span>Masuk ${m.title}</span><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
-  </div></article>`).join('');
- document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>setView(b.dataset.open));
- if(window.lucide)lucide.createIcons();
+const VIEWS=['menu','startopia','crime'];
+function showView(name){
+ VIEWS.forEach(v=>{
+  document.getElementById('view-'+v).classList.toggle('hidden',v!==name);
+ });
+ window.scrollTo({top:0});
+ try{location.hash=name==='menu'?'':name}catch(_){}
 }
-
-function render(){
- ['home','startopia','surgery','fishing','crime'].forEach(v=>
-  $('view-'+v).classList.toggle('hidden',state.activeView!==v));
- document.querySelectorAll('.nav-pill').forEach(b=>{
-  const on=b.dataset.nav===state.activeView;
-  b.className='nav-pill px-3 py-1.5 rounded-lg text-xs font-medium transition-colors '+
-   (on?'bg-slate-800 text-white border border-slate-600':'text-slate-400 hover:text-slate-100 hover:bg-slate-900')});
- renderCards();
- $('val-hr').textContent=state.surgery.hr+' bpm';
- $('val-spo2').textContent=state.surgery.spo2+'%';
- $('surgery-status').textContent=state.surgery.status;
- $('surgery-log').innerHTML=state.surgery.logs.slice(0,5).map(li).join('');
- $('select-zone').value=state.fishing.zone;
- $('fishing-count').textContent=state.fishing.catches.length+' Ikan';
- $('fishing-log').innerHTML=state.fishing.catches.length
-  ?state.fishing.catches.slice(0,5).map(c=>li(`${c[0]} (${c[1]}) — ${c[2]}`)).join('')
-  :li(`Belum ada tangkapan di ${state.fishing.zone} — tekan "Lempar Kail".`);
- $('select-case').value=state.crime.caseFile;
- $('crime-count').textContent=state.crime.clues.length+' Bukti';
- $('crime-log').innerHTML=state.crime.clues.length
-  ?state.crime.clues.slice(0,5).map(c=>li(`[${c[0]}] ${c[1]} — ${c[2]}`)).join('')
-  :li(`Belum ada bukti pada ${state.crime.caseFile} — tekan "Pindai Bukti Forensik".`);
- const label=state.activeView==='home'?'Siap':state.activeView[0].toUpperCase()+state.activeView.slice(1);
- $('statusChip').innerHTML='<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>'+label;
-}
-
-document.addEventListener('DOMContentLoaded',()=>{
- $('brandHomeBtn').onclick=()=>setView('home');
- document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>setView(b.dataset.nav));
- $('btn-stabilize').onclick=()=>{state.surgery.hr=70;state.surgery.spo2=99;state.surgery.status='Stabil';
-  state.surgery.logs.unshift('Vital pasien distabilkan pada 70 bpm / SpO2 99%.');render();showToast('Vital pasien stabil')};
- $('btn-sterilize').onclick=()=>{state.surgery.status='Steril';
-  state.surgery.logs.unshift('Siklus sterilisasi UV ruang operasi selesai.');render();showToast('Ruang operasi steril')};
- $('select-zone').onchange=e=>{state.fishing.zone=e.target.value;render()};
- $('btn-cast').onclick=()=>{const p=speciesPool[state.fishing.catches.length%speciesPool.length];
-  state.fishing.catches.unshift([p[0],p[1],state.fishing.zone]);render();showToast('Berhasil menangkap '+p[0])};
- $('select-case').onchange=e=>{state.crime.caseFile=e.target.value;render()};
- $('btn-clue').onclick=()=>{const p=cluePool[state.crime.clues.length%cluePool.length];
-  state.crime.clues.unshift([p[0],p[1],state.crime.caseFile]);render();showToast('Bukti '+p[0]+' ditemukan')};
- $('resetSessionBtn').onclick=()=>{state=fresh();render();showToast('Sesi direset ke menu utama')};
- document.addEventListener('keydown',e=>{
-  if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;
-  if(e.key==='1')setView('startopia');if(e.key==='2')setView('surgery');
-  if(e.key==='3')setView('fishing');if(e.key==='4')setView('crime');
-  if(e.key==='Escape')setView('home')});
- render();
+window.addEventListener('load',()=>{
+ const h=location.hash.replace('#','');
+ if(VIEWS.includes(h)&&h!=='menu')showView(h);
 });
+
+const htmlEl=document.documentElement;
+function syncTheme(){
+ const dark=htmlEl.classList.contains('dark');
+ document.getElementById('theme-label').textContent=dark?'Mode Terang':'Mode Gelap';
+ document.body.className=(dark?'bg-space-950 text-slate-100':'bg-slate-50 text-slate-900')+' antialiased min-h-screen';
+}
+document.getElementById('theme-toggle').addEventListener('click',()=>{
+ htmlEl.classList.toggle('dark');
+ try{localStorage.setItem('hub-theme',htmlEl.classList.contains('dark')?'dark':'light')}catch(_){}
+ syncTheme();
+});
+try{if(localStorage.getItem('hub-theme')==='light')htmlEl.classList.remove('dark')}catch(_){}
+syncTheme();
 </script>
 </body>
 </html>
