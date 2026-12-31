@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator Startopia — Growtopia Wiki</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #090d16;
+      color: #e2e8f0;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .starfield {
+      background-image:
+        radial-gradient(1px 1px at 14% 22%, rgba(255,255,255,0.55) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 78% 18%, rgba(56,189,248,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 42% 72%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 88% 66%, rgba(167,139,250,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 26% 85%, rgba(255,255,255,0.35) 0%, transparent 100%);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen starfield selection:bg-sky-500/30 selection:text-sky-200">
+  <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+    <header class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+            Growtopia Wiki • Startopia 2.0
+          </span>
+          <span id="sectorBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">
+            Alpha Sector
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+          Simulator Startopia — Kapal, Misi &amp; Kapten Bintang
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Simulasi pelayaran luar angkasa, manajemen HP kapal &amp; kru, reputasi, komponen Mk.I–III, misi resmi, hadiah event, serta pencapaian.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center shrink-0">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Rating Kapal</div>
+          <div id="headerRating" class="text-base sm:text-lg font-bold text-sky-400">90</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Star Miles</div>
+          <div id="headerMiles" class="text-base sm:text-lg font-bold text-emerald-400">0</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Star Fuel</div>
+          <div id="headerFuel" class="text-base sm:text-lg font-bold text-amber-400">25</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400">Role Lv.</div>
+          <div id="headerRole" class="text-base sm:text-lg font-bold text-purple-400">1</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="glass-panel rounded-2xl p-1.5 flex flex-wrap gap-1.5" role="tablist" aria-label="Navigasi Simulator">
+      <button data-tab="voyage" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-sky-500 text-slate-950">Pelayaran &amp; Misi</button>
+      <button data-tab="shipyard" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-300 hover:bg-slate-800">Komponen &amp; Blast</button>
+      <button data-tab="tools" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-300 hover:bg-slate-800">Alat &amp; Item</button>
+      <button data-tab="role" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-300 hover:bg-slate-800">Role Star Captain</button>
+      <button data-tab="events" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-300 hover:bg-slate-800">Hadiah Event</button>
+      <button data-tab="achievements" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-300 hover:bg-slate-800">Pencapaian</button>
+      <button data-tab="guide" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-300 hover:bg-slate-800">Panduan &amp; Riwayat</button>
+    </nav>
+
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-sky-400/40 bg-slate-900/95 px-4 py-3 text-sm text-slate-100 shadow-2xl"></div>
+
+    <section id="tab-voyage" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">Status Kapal, Kru &amp; Reputasi</h2>
+              <p class="text-xs text-slate-400">Jika Hull atau Kru menyentuh 1% (atau 0% saat gagal), maupun Reputasi 0%, pelayaran gagal.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnTickRecharge" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/25 transition">+1 Fuel (10 mnt)</button>
+              <button id="btnResetSim" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 transition">Reset Simulasi</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-1.5">
+              <div class="flex justify-between text-xs font-semibold"><span class="text-sky-300">HP Kapal (Hull)</span><span id="hullText">100%</span></div>
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div id="hullBar" class="h-full bg-sky-400 transition-all" style="width:100%"></div></div>
+              <button id="btnUseGalactibolt" class="w-full mt-1 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 transition">Gunakan Galactibolt</button>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-1.5">
+              <div class="flex justify-between text-xs font-semibold"><span class="text-emerald-300">HP Kru</span><span id="crewText">100%</span></div>
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div id="crewBar" class="h-full bg-emerald-400 transition-all" style="width:100%"></div></div>
+              <button id="btnUseSpaceMeds" class="w-full mt-1 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 transition">Gunakan Space Meds</button>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-1.5">
+              <div class="flex justify-between text-xs font-semibold"><span class="text-amber-300">Reputasi</span><span id="repText">100%</span></div>
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div id="repBar" class="h-full bg-amber-400 transition-all" style="width:100%"></div></div>
+              <button id="btnUseStarSupplies" class="w-full mt-1 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 transition">Gunakan Star Supplies</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div>
+              <label for="sectorSelect" class="block text-xs font-semibold text-slate-300 mb-1">Sektor Tujuan</label>
+              <select id="sectorSelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400"></select>
+            </div>
+            <div>
+              <label for="eventSelect" class="block text-xs font-semibold text-slate-300 mb-1">Event Aktif (Opsional)</label>
+              <select id="eventSelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-400"></select>
+            </div>
+            <div class="flex flex-col justify-end gap-1.5">
+              <label class="inline-flex items-center gap-2 text-xs text-slate-200 bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-2 cursor-pointer">
+                <input id="toggleSkillSpice" type="checkbox" class="rounded accent-amber-400" />
+                <span>Skill Spice (-50% gagal)</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs text-slate-200 bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-2 cursor-pointer">
+                <input id="toggleScanner" type="checkbox" class="rounded accent-sky-400" />
+                <span>Exquisite Scanner</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex-1">
+              <label for="missionSelect" class="block text-xs font-semibold text-slate-300 mb-1">Pilih Misi Staropia</label>
+              <select id="missionSelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-400"></select>
+            </div>
+            <div class="flex items-end gap-2 shrink-0">
+              <button id="btnStartMission" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition">Mulai Misi</button>
+              <button id="btnEmergencyWarp" disabled class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-amber-500/15 hover:bg-amber-500/25 disabled:opacity-40 text-amber-300 border border-amber-400/30 transition">Emergency Warp</button>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-semibold text-slate-300">Urutan Alat Wajib: <span id="missionStepCounter" class="text-sky-400">0 / 0</span></div>
+              <div class="text-xs text-slate-400">Estimasi Sukses (AI Brain): <span id="aiBrainSuccess" class="font-bold text-emerald-400">—</span></div>
+            </div>
+            <div id="missionStepsList" class="flex flex-wrap gap-2"></div>
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <button id="btnExecuteNextStep" disabled class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-slate-950 transition">Jalankan Langkah Berikutnya</button>
+              <button id="btnAutoRunMission" disabled class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-500/20 hover:bg-indigo-500/30 disabled:opacity-40 text-indigo-200 border border-indigo-400/30 transition">Auto-Jalankan Misi</button>
+              <span id="missionStatusText" class="text-xs text-slate-400 ml-auto">Siap memulai pelayaran.</span>
+            </div>
+          </div>
+
+          <div id="growlactusPanel" class="hidden rounded-xl border border-fuchsia-500/40 bg-fuchsia-950/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs text-fuchsia-100"><span class="font-bold text-fuchsia-300">Pertarungan Growlactus!</span> Pilih hasil akhir:</div>
+            <div class="flex gap-2 shrink-0">
+              <button id="btnGrowlactusWin" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400">Menang → Heart of the Galaxy</button>
+              <button id="btnGrowlactusLose" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500 text-white hover:bg-rose-400">Kalah → Desolated Waste</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-4">
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Telemetri &amp; Statistik</h3>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3"><div class="text-slate-400">Buckazoids</div><div id="statBuckazoids" class="text-lg font-bold text-amber-300">0</div></div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3"><div class="text-slate-400">Gems</div><div id="statGems" class="text-lg font-bold text-cyan-300">30.000</div></div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3"><div class="text-slate-400">Menang / Kalah Growlactus</div><div id="statGrowlactus" class="text-sm font-bold text-fuchsia-300 mt-1">0 M / 0 K</div></div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3"><div class="text-slate-400">Total Pelayaran Selesai</div><div id="statVoyages" class="text-lg font-bold text-white">0</div></div>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 space-y-1">
+            <div class="flex justify-between"><span>Bonus Konsol Taktis (Rep):</span><span id="consoleBonusText" class="font-semibold text-amber-300">0%</span></div>
+            <div class="flex justify-between"><span>Bonus Stasiun Sains (Hull):</span><span id="scienceBonusText" class="font-semibold text-sky-300">0%</span></div>
+            <div class="flex justify-between"><span>Bonus Life Support (Kru):</span><span id="lifeBonusText" class="font-semibold text-emerald-300">0%</span></div>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col h-[340px]">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Log Pelayaran</h3>
+            <button id="btnClearLog" class="text-xs text-slate-400 hover:text-white">Bersihkan</button>
+          </div>
+          <div id="logContainer" class="flex-1 overflow-y-auto space-y-1.5 pr-1 text-xs font-mono"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-shipyard" class="tab-panel hidden space-y-5">
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><h2 class="text-lg font-bold text-white">Komponen Starship &amp; Rating</h2><p class="text-xs text-slate-400">Hanya Helm, Viewscreen, dan Reactor yang menambah Rating Kapal.</p></div>
+          <div class="text-sm font-bold text-sky-400">Total Rating: <span id="shipyardTotalRating">90</span></div>
+        </div>
+        <div id="shipComponentsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-base font-bold text-white">Sistem Tambahan (Tidak Menambah Rating)</h3>
+        <div id="supportSystemsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-base font-bold text-white">Starship Blast (Ukuran Dunia Kapal)</h3>
+        <div id="blastsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <section id="tab-tools" class="tab-panel hidden space-y-5">
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div><h2 class="text-lg font-bold text-white">Inventaris Star Tools &amp; Item</h2><p class="text-xs text-slate-400">Disarankan membawa minimal 10 dari setiap alat sebelum pelayaran.</p></div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnBuyGalacticGoodies" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition">Beli Galactic Goodies (15.000 Gems)</button>
+          <button id="btnRestock10" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Isi Ulang Semua ke 10</button>
+        </div>
+      </div>
+      <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <section id="tab-role" class="tab-panel hidden space-y-5">
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div><h2 class="text-lg font-bold text-white">Role Star Captain (/roles)</h2><p class="text-xs text-slate-400">Update Role Up! (17 September 2018).</p></div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-purple-200 bg-purple-500/15 border border-purple-400/30 rounded-xl px-3 py-2 cursor-pointer">
+            <input id="toggleCaptainDay" type="checkbox" class="rounded accent-purple-400" />
+            <span>Star Captain Day (+25% Poin &amp; Growtoken)</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3"><div class="text-xs text-slate-400">Level Role</div><div id="roleLevelDisplay" class="text-2xl font-extrabold text-purple-400">1 / 10</div></div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3"><div class="text-xs text-slate-400">Peluang Aye Aye Captain</div><div id="roleBonusDisplay" class="text-2xl font-extrabold text-emerald-400">0%</div></div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3"><div class="text-xs text-slate-400">Growtoken Terkumpul</div><div id="roleGrowtokens" class="text-2xl font-extrabold text-amber-300">0</div></div>
+        </div>
+        <div id="roleQuestsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-base font-bold text-white">Hadiah &amp; Resep Level Star Captain</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="text-slate-400 border-b border-slate-800"><tr><th class="py-2 pr-3">Level</th><th class="py-2 pr-3">Item</th><th class="py-2">Syarat / Resep</th></tr></thead>
+            <tbody id="roleRewardsTable" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-events" class="tab-panel hidden glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div><h2 class="text-lg font-bold text-white">Hadiah Event Musiman Startopia</h2><p class="text-xs text-slate-400">Tidak dijamin muncul setiap pelayaran.</p></div>
+        <input id="eventSearchInput" type="search" placeholder="Cari event atau item..." class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white w-full sm:w-64 focus:outline-none focus:border-sky-400" />
+      </div>
+      <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <section id="tab-achievements" class="tab-panel hidden glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div><h2 class="text-lg font-bold text-white">Pencapaian (Original &amp; Startopia 2.0)</h2><p class="text-xs text-slate-400">Termasuk Crystal Infused Sword dari Ascended Universe &amp; Descended Universe.</p></div>
+        <div id="achievementProgressText" class="text-xs font-bold text-emerald-400">0 / 9 Terbuka</div>
+      </div>
+      <div id="achievementsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <section id="tab-guide" class="tab-panel hidden glass-panel rounded-2xl p-4 sm:p-5 space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+      <h2 class="text-lg font-bold text-white">Riwayat Pembaruan &amp; Ringkasan Panduan</h2>
+      <p><strong>Startopia</strong> rilis <strong>1 Juli 2018</strong> (Galactic Goodies 15.000 Gems, 6 sektor awal). <strong>Startopia 2.0</strong> rilis <strong>1 Juni 2020</strong> (Heart of the Galaxy / Desolated Waste, 5 achievement baru, Crystal Infused Sword).</p>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const SECTORS = [
+        { id: "alpha", name: "Alpha Sector", minRating: 90, fuelPenalty: 2, milesBase: 12, bucksBase: 2 },
+        { id: "beta", name: "Beta Sector", minRating: 600, fuelPenalty: 3, milesBase: 24, bucksBase: 4 },
+        { id: "delta", name: "Delta Sector", minRating: 2160, fuelPenalty: 4, milesBase: 40, bucksBase: 6 },
+        { id: "epsilon", name: "Epsilon Sector", minRating: 6000, fuelPenalty: 5, milesBase: 65, bucksBase: 9 },
+        { id: "nexus", name: "The Galactic Nexus", minRating: 9000, fuelPenalty: 6, milesBase: 95, bucksBase: 12 },
+        { id: "growlactus", name: "Growlactus (Sekali)", minRating: 12000, fuelPenalty: 8, milesBase: 140, bucksBase: 18, isGrowlactus: true },
+        { id: "desolated", name: "The Desolated Waste", minRating: 12000, fuelPenalty: 7, milesBase: 130, bucksBase: 16, universe: "descended" },
+        { id: "heart", name: "The Heart of the Galaxy", minRating: 14000, fuelPenalty: 7, milesBase: 160, bucksBase: 22, universe: "ascended" }
+      ];
+
+      const COMPONENT_TIERS = [
+        { slot: "helm", label: "Helm", items: [
+          { name: "Imperial Starship Helm - Mk.I", rating: 30 }, { name: "Imperial Starship Helm - Mk.II", rating: 200 }, { name: "Imperial Starship Helm - Mk.III", rating: 280 },
+          { name: "Stellarix Union Starship Helm - Mk.I", rating: 720 }, { name: "Stellarix Union Starship Helm - Mk.II", rating: 900 }, { name: "Stellarix Union Starship Helm - Mk.III", rating: 1080 },
+          { name: "Greezak Horde Starship Helm - Mk.I", rating: 2000 }, { name: "Greezak Horde Starship Helm - Mk.II", rating: 2310 }, { name: "Greezak Horde Starship Helm - Mk.III", rating: 2640 },
+          { name: "HyperTech Starship Helm - Mk.I", rating: 4200 }, { name: "HyperTech Starship Helm - Mk.II", rating: 4690 }, { name: "HyperTech Starship Helm - Mk.III", rating: 5200 }
+        ]},
+        { slot: "viewscreen", label: "Viewscreen", items: [
+          { name: "Imperial Starship Viewscreen - Mk.I", rating: 30 }, { name: "Imperial Starship Viewscreen - Mk.II", rating: 200 }, { name: "Imperial Starship Viewscreen - Mk.III", rating: 280 },
+          { name: "Stellarix Union Starship Viewscreen - Mk.I", rating: 720 }, { name: "Stellarix Union Starship Viewscreen - Mk.II", rating: 900 }, { name: "Stellarix Union Starship Viewscreen - Mk.III", rating: 1080 },
+          { name: "Greezak Horde Starship Viewscreen - Mk.I", rating: 2000 }, { name: "Greezak Horde Starship Viewscreen - Mk.II", rating: 2310 }, { name: "Greezak Horde Starship Viewscreen - Mk.III", rating: 2640 },
+          { name: "HyperTech Starship Viewscreen - Mk.I", rating: 4200 }, { name: "HyperTech Starship Viewscreen - Mk.II", rating: 4690 }, { name: "HyperTech Starship Viewscreen - Mk.III", rating: 5200 }
+        ]},
+        { slot: "reactor", label: "Reactor", items: [
+          { name: "Imperial Starship Reactor - Mk.I", rating: 30 }, { name: "Imperial Starship Reactor - Mk.II", rating: 200 }, { name: "Imperial Starship Reactor - Mk.III", rating: 280 },
+          { name: "Stellarix Union Starship Reactor - Mk.I", rating: 720 }, { name: "Stellarix Union Starship Reactor - Mk.II", rating: 900 }, { name: "Stellarix Union Starship Reactor - Mk.III", rating: 1080 },
+          { name: "Greezak Horde Starship Reactor - Mk.I", rating: 2000 }, { name: "Greezak Horde Starship Reactor - Mk.II", rating: 2310 }, { name: "Greezak Horde Starship Reactor - Mk.III", rating: 2640 },
+          { name: "HyperTech Starship Reactor - Mk.I", rating: 4200 }, { name: "HyperTech Starship Reactor - Mk.II", rating: 4690 }, { name: "HyperTech Starship Reactor - Mk.III", rating: 5200 }
+        ]}
+      ];
+
+      const SUPPORT_SYSTEMS = [
+        { key: "tactical", label: "Tactical Console", desc: "Mengurangi skill fail reputasi.", tiers: ["None", "Bastion Tactical Console - Mk.I", "Bastion Tactical Console - Mk.II", "Bastion Tactical Console - Mk.III"] },
+        { key: "science", label: "Science Station", desc: "Mengurangi skill fail HP kapal.", tiers: ["None", "Oracle Science Station - Mk.I", "Oracle Science Station - Mk.II", "Oracle Science Station - Mk.III"] },
+        { key: "life", label: "Life Support", desc: "Mengurangi skill fail HP kru.", tiers: ["None", "Vitahope Life Support System - Mk.I", "Vitahope Life Support System - Mk.II", "Vitahope Life Support System - Mk.III"] }
+      ];
+
+      const BLASTS = [
+        { name: "Imperial Starship Blast", size: "Terkecil" },
+        { name: "Stellarix Starship Blast", size: "Menengah" },
+        { name: "Greezak Starship Blast", size: "Besar" },
+        { name: "HyperTech Starship Blast", size: "Terbesar" }
+      ];
+
+      const TOOLS = [
+        { id: "AI Brain", desc: "Melihat peluang sukses & serangan teknologi." },
+        { id: "Cyborg Diplomat", desc: "Negosiasi dengan alien." },
+        { id: "Galactibolt", desc: "Memperbaiki HP kapal." },
+        { id: "Gigablaster", desc: "Melindungi kru." },
+        { id: "Growton Torpedo", desc: "Melawan kapal musuh & monster." },
+        { id: "HyperShields", desc: "Pertahanan perisai kapal." },
+        { id: "Quadriscanner", desc: "Memindai informasi/harta." },
+        { id: "Space Meds", desc: "Menyembuhkan HP kru." },
+        { id: "Star Supplies", desc: "Reputasi & mengalihkan monster." },
+        { id: "Stellar Documents", desc: "Diplomasi sensitif." },
+        { id: "Tactical Drone", desc: "Pemindai awal misi." },
+        { id: "Teleporter Charge", desc: "Mengirim kru." }
+      ];
+
+      const MISSIONS = [
+        { name: "Set a Course", steps: ["Tactical Drone", "Stellar Documents"] },
+        { name: "Parasite Hunt", steps: ["Tactical Drone", "Teleporter Charge", "Quadriscanner", "Gigablaster", "Teleporter Charge"] },
+        { name: "Warp Data", steps: ["Tactical Drone", "Teleporter Charge", "Quadriscanner", "Teleporter Charge", "Stellar Documents"] },
+        { name: "Rebel Attack", steps: ["Tactical Drone", "HyperShields", "Growton Torpedo", "Growton Torpedo"] },
+        { name: "A Challenge?!", steps: ["Tactical Drone", "HyperShields", "HyperShields", "HyperShields", "HyperShields"] },
+        { name: "Growlactus", steps: ["Tactical Drone", "HyperShields", "Growton Torpedo", "Cyborg Diplomat", "Gigablaster", "AI Brain", "Teleporter Charge", "Quadriscanner", "Gigablaster", "Teleporter Charge"] },
+        { name: "A New Home", steps: ["Tactical Drone", "Cyborg Diplomat", "Growton Torpedo", "Cyborg Diplomat", "Star Supplies", "Space Meds", "HyperShields", "Growton Torpedo", "Cyborg Diplomat"] }
+      ];
+
+      const EVENT_REWARDS = [
+        { event: "Anniversary Week", items: ["Battlegrid Helmet", "Polka-Dot Ball", "Radical Stage"] },
+        { event: "UbiWeek", items: ["UbiToken ×8"] },
+        { event: "Lunar New Year", items: ["Oxen Battle Helm"] },
+        { event: "Valentine's Week", items: ["Swan Boat", "Centaur Legs"] },
+        { event: "St. Patrick's Week", items: ["Money Hair", "The Brat"] },
+        { event: "Easter Week", items: ["Top Carrot Cut"] },
+        { event: "Grow4Good Week", items: ["Giving Growaxe", "Sgt. Stubs", "Heli-Cap-tor"] },
+        { event: "Mayo Week", items: ["Calavera Skull"] },
+        { event: "Super Pineapple Party", items: ["Pineapple Trooper Helmet", "Pineapple Disco Ball", "Pineapple Shoulder Cannon"] },
+        { event: "Pegasus Pursuit", items: ["Pegasus Chest"] },
+        { event: "SummerFest", items: ["Parrot Dude!", "Starfish Leash", "Summer Glider", "Sun Headband"] },
+        { event: "Harvest Festival", items: ["Dewi Sri Statue"] },
+        { event: "Wonder Week", items: ["Growtopia Fried Wings", "Robot Lord Cape", "Solar Surfer", "Super Speeder", "Synthwave Shoes", "Pop Idol's Shin-kal"] },
+        { event: "Halloween Week", items: ["Jolly Jelly", "Lost Startopian Helmet"] },
+        { event: "Thanksgiving Week", items: ["Marty Jacket"] },
+        { event: "WinterFest", items: ["Candy Cane Horns", "Malanka Mask"] }
+      ];
+
+      const ROLE_REWARDS = [
+        { level: 1, item: "Star Captain's Hat", recipe: "Langsung didapat di Level 1" },
+        { level: 3, item: "Space Rock", recipe: "Peluang hadiah setelah Star Voyage" },
+        { level: 4, item: "Star Tool Nanoforge", recipe: "10 Space Rock + 5 Bio-Waste + 5 Primordial Ooze" },
+        { level: 5, item: "Starship Packing Crate", recipe: "Peluang hadiah setelah Star Voyage" },
+        { level: 6, item: "HyperTech Multi-Jet Energy Pulser", recipe: "Peluang hadiah setelah Star Voyage" },
+        { level: 7, item: "Encapsulated Galaxy", recipe: "Peluang hadiah setelah Star Voyage" },
+        { level: 9, item: "Energy Capsule", recipe: "Peluang hadiah setelah Star Voyage" },
+        { level: 10, item: "Starship Turbo Fan & Flag/Skin", recipe: "Level 10" }
+      ];
+
+      const ACHIEVEMENTS = [
+        { id: "deadly_vacuum", group: "Original", title: "Deadly Vacuum", desc: "Airlock 100 kali.", check: (s) => s.airlockHits >= 100 },
+        { id: "star_hoarder", group: "Original", title: "Star Hoarder", desc: "5 pakaian Startopian.", check: (s) => s.startopianClothes >= 5 },
+        { id: "star_bling", group: "Original", title: "Star Bling", desc: "HyperTech Mk.III lengkap.", check: (s) => s.helmTier === 11 && s.viewscreenTier === 11 && s.reactorTier === 11 },
+        { id: "master_captain", group: "Original", title: "Master Star Captain", desc: "Role Level 10.", check: (s) => s.roleLevel >= 10 },
+        { id: "ascended", group: "Startopia 2.0", title: "Ascended", desc: "Mendarat di Ascended.", check: (s) => s.ascendedLandings >= 1 },
+        { id: "descended", group: "Startopia 2.0", title: "Descended", desc: "Mendarat di Descended.", check: (s) => s.descendedLandings >= 1 },
+        { id: "ascended_universe", group: "Startopia 2.0", title: "Ascended Universe", desc: "500 pendaratan Ascended.", check: (s) => s.ascendedLandings >= 500 },
+        { id: "descended_universe", group: "Startopia 2.0", title: "Descended Universe", desc: "500 pendaratan Descended.", check: (s) => s.descendedLandings >= 500 },
+        { id: "interstellar_tycoon", group: "Startopia 2.0", title: "Interstellar Tycoon", desc: "Ascended & Descended Universe.", check: (s) => s.ascendedLandings >= 500 && s.descendedLandings >= 500 }
+      ];
+
+      function defaultState() {
+        const inventory = {};
+        TOOLS.forEach((t) => { inventory[t.id] = 10; });
+        return {
+          hull: 100, crew: 100, rep: 100, fuel: 25, gems: 30000, buckazoids: 0, miles: 0, voyages: 0,
+          sectorId: "alpha", eventName: "None", blastName: "Imperial Starship Blast",
+          helmTier: 0, viewscreenTier: 0, reactorTier: 0, support: { tactical: 0, science: 0, life: 0 },
+          inventory, skillSpice: false, exquisiteScanner: false, roleLevel: 1, rolePoints: 0, growtokens: 0,
+          captainDay: false, growlactusWins: 0, growlactusLosses: 0, ascendedLandings: 0, descendedLandings: 0,
+          airlockHits: 0, startopianClothes: 0, activeMission: null,
+          logs: ["[INFO] Simulator Startopia siap."]
+        };
+      }
+
+      let state = defaultState();
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.add("hidden"), 3000);
+      }
+
+      function addLog(msg) {
+        state.logs.unshift(`[${new Date().toLocaleTimeString("id-ID", { hour12: false })}] ${msg}`);
+        renderLogs();
+      }
+
+      function getShipRating() {
+        return COMPONENT_TIERS[0].items[state.helmTier].rating + COMPONENT_TIERS[1].items[state.viewscreenTier].rating + COMPONENT_TIERS[2].items[state.reactorTier].rating;
+      }
+
+      function getAyeAyeChance() {
+        if (state.roleLevel >= 10) return 0.03;
+        if (state.roleLevel >= 8) return 0.02;
+        if (state.roleLevel >= 6) return 0.015;
+        if (state.roleLevel >= 4) return 0.01;
+        if (state.roleLevel >= 2) return 0.005;
+        return 0;
+      }
+
+      function getCurrentSector() {
+        return SECTORS.find((s) => s.id === state.sectorId) || SECTORS[0];
+      }
+
+      function renderLogs() {
+        document.getElementById("logContainer").innerHTML = state.logs.map((l) => `<div class="text-slate-300 border-b border-slate-800/60 pb-1">${l}</div>`).join("");
+      }
+
+      function renderHeaderAndStats() {
+        const sector = getCurrentSector();
+        const rating = getShipRating();
+        document.getElementById("sectorBadge").textContent = sector.name;
+        document.getElementById("headerRating").textContent = rating.toLocaleString("id-ID");
+        document.getElementById("headerMiles").textContent = state.miles.toLocaleString("id-ID");
+        document.getElementById("headerFuel").textContent = state.fuel;
+        document.getElementById("headerRole").textContent = state.roleLevel;
+        document.getElementById("hullText").textContent = `${state.hull}%`;
+        document.getElementById("crewText").textContent = `${state.crew}%`;
+        document.getElementById("repText").textContent = `${state.rep}%`;
+        document.getElementById("hullBar").style.width = `${state.hull}%`;
+        document.getElementById("crewBar").style.width = `${state.crew}%`;
+        document.getElementById("repBar").style.width = `${state.rep}%`;
+        document.getElementById("statBuckazoids").textContent = state.buckazoids.toLocaleString("id-ID");
+        document.getElementById("statGems").textContent = state.gems.toLocaleString("id-ID");
+        document.getElementById("statGrowlactus").textContent = `${state.growlactusWins} M / ${state.growlactusLosses} K`;
+        document.getElementById("statVoyages").textContent = state.voyages.toLocaleString("id-ID");
+        document.getElementById("consoleBonusText").textContent = `-${state.support.tactical * 8}% gagal rep`;
+        document.getElementById("scienceBonusText").textContent = `-${state.support.science * 8}% gagal hull`;
+        document.getElementById("lifeBonusText").textContent = `-${state.support.life * 8}% gagal kru`;
+        const hasAi = (state.inventory["AI Brain"] || 0) > 0;
+        const chance = Math.max(35, Math.min(98, Math.round(72 + (rating - sector.minRating) / 250)));
+        document.getElementById("aiBrainSuccess").textContent = hasAi ? `${chance}%` : "Butuh AI Brain";
+        document.getElementById("roleLevelDisplay").textContent = `${state.roleLevel} / 10`;
+        document.getElementById("roleBonusDisplay").textContent = `${(getAyeAyeChance() * 100).toFixed(1)}%`;
+        document.getElementById("roleGrowtokens").textContent = state.growtokens;
+
+        const m = state.activeMission;
+        document.getElementById("btnExecuteNextStep").disabled = !m;
+        document.getElementById("btnAutoRunMission").disabled = !m;
+        document.getElementById("btnEmergencyWarp").disabled = !m;
+        document.getElementById("missionStepCounter").textContent = m ? `${m.stepIndex} / ${m.steps.length}` : "0 / 0";
+        document.getElementById("missionStepsList").innerHTML = m
+          ? m.steps.map((t, i) => `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${i < m.stepIndex ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/40" : i === m.stepIndex ? "bg-sky-500/25 text-sky-200 border-sky-400" : "bg-slate-900 text-slate-400 border-slate-700"}">${i + 1}. ${t}</span>`).join("")
+          : `<span class="text-xs text-slate-500">Pilih misi lalu klik "Mulai Misi".</span>`;
+
+        const selM = MISSIONS[Number(document.getElementById("missionSelect").value) || 0];
+        document.getElementById("growlactusPanel").classList.toggle("hidden", !(sector.isGrowlactus || (selM && selM.name === "Growlactus")));
+      }
+
+      function renderShipyard() {
+        document.getElementById("shipyardTotalRating").textContent = getShipRating().toLocaleString("id-ID");
+        document.getElementById("shipComponentsGrid").innerHTML = COMPONENT_TIERS.map((comp) => {
+          const cur = state[`${comp.slot}Tier`];
+          return `<div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2.5">
+            <div class="text-sm font-bold text-white">${comp.label}</div>
+            <select data-comp-slot="${comp.slot}" class="comp-select w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100">
+              ${comp.items.map((it, idx) => `<option value="${idx}" ${idx === cur ? "selected" : ""}>${it.name} (+${it.rating})</option>`).join("")}
+            </select>
+            <div class="text-xs text-sky-300 font-semibold">Rating: ${comp.items[cur].rating}</div>
+          </div>`;
+        }).join("");
+
+        document.querySelectorAll(".comp-select").forEach((sel) => sel.addEventListener("change", (e) => {
+          state[`${e.target.dataset.compSlot}Tier`] = Number(e.target.value);
+          renderShipyard(); renderHeaderAndStats(); renderAchievements();
+        }));
+
+        document.getElementById("supportSystemsGrid").innerHTML = SUPPORT_SYSTEMS.map((sys) => {
+          const cur = state.support[sys.key];
+          return `<div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="text-sm font-bold text-white">${sys.label}</div>
+            <p class="text-xs text-slate-400">${sys.desc}</p>
+            <select data-support-key="${sys.key}" class="support-select w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100">
+              ${sys.tiers.map((t, idx) => `<option value="${idx}" ${idx === cur ? "selected" : ""}>${t}</option>`).join("")}
+            </select>
+          </div>`;
+        }).join("");
+
+        document.querySelectorAll(".support-select").forEach((sel) => sel.addEventListener("change", (e) => {
+          state.support[e.target.dataset.supportKey] = Number(e.target.value);
+          renderHeaderAndStats();
+        }));
+
+        document.getElementById("blastsGrid").innerHTML = BLASTS.map((b) => `<button data-blast="${b.name}" class="blast-btn text-left rounded-xl p-3.5 border transition ${state.blastName === b.name ? "bg-sky-500/20 border-sky-400" : "bg-slate-900/80 border-slate-800"}"><div class="text-xs font-bold text-white">${b.name}</div><div class="text-[11px] text-slate-400 mt-0.5">Ukuran: ${b.size}</div></button>`).join("");
+        document.querySelectorAll(".blast-btn").forEach((btn) => btn.addEventListener("click", () => {
+          state.blastName = btn.dataset.blast;
+          addLog(`Dunia kapal di-blast: ${state.blastName}.`);
+          renderShipyard();
+        }));
+      }
+
+      function renderTools() {
+        document.getElementById("toolsGrid").innerHTML = TOOLS.map((tool) => {
+          const qty = state.inventory[tool.id] || 0;
+          return `<div class="bg-slate-900/90 border ${qty < 10 ? "border-amber-500/40" : "border-slate-800"} rounded-xl p-3.5 flex flex-col justify-between gap-2">
+            <div><div class="flex items-center justify-between"><span class="text-sm font-bold text-white">${tool.id}</span><span class="px-2 py-0.5 rounded-full text-xs font-bold ${qty < 10 ? "bg-amber-500/20 text-amber-300" : "bg-emerald-500/20 text-emerald-300"}">${qty}</span></div><p class="text-xs text-slate-400 mt-1">${tool.desc}</p></div>
+            <div class="flex gap-1.5"><button data-tool-add="${tool.id}" data-amt="5" class="tool-qty-btn flex-1 py-1 rounded-lg text-xs bg-slate-800">+5</button><button data-tool-add="${tool.id}" data-amt="25" class="tool-qty-btn flex-1 py-1 rounded-lg text-xs bg-slate-800">+25</button></div>
+          </div>`;
+        }).join("");
+        document.querySelectorAll(".tool-qty-btn").forEach((btn) => btn.addEventListener("click", () => {
+          state.inventory[btn.dataset.toolAdd] = (state.inventory[btn.dataset.toolAdd] || 0) + Number(btn.dataset.amt);
+          renderTools(); renderHeaderAndStats();
+        }));
+      }
+
+      function renderRole() {
+        const quests = [
+          { title: "Kirim 2 Buckazoids", pts: 60 },
+          { title: "Gunakan 5 Star Tool", pts: 50 },
+          { title: "Gunakan 20 Star Tool Apapun", pts: 80 },
+          { title: "Selesaikan 2–5 Star Voyage", pts: 100 }
+        ];
+        document.getElementById("roleQuestsGrid").innerHTML = quests.map((q) => `<div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3"><div><div class="text-sm font-bold text-white">${q.title}</div><div class="text-xs text-purple-300">+${q.pts} Poin</div></div><button data-quest-pts="${q.pts}" class="quest-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-500 text-slate-950">Selesaikan</button></div>`).join("");
+        document.querySelectorAll(".quest-btn").forEach((btn) => btn.addEventListener("click", () => {
+          const pts = state.captainDay ? Math.round(Number(btn.dataset.questPts) * 1.25) : Number(btn.dataset.questPts);
+          state.rolePoints += pts;
+          if (state.captainDay) state.growtokens += 1;
+          state.roleLevel = Math.min(10, 1 + Math.floor(state.rolePoints / 120));
+          renderRole(); renderHeaderAndStats(); renderAchievements();
+        }));
+        document.getElementById("roleRewardsTable").innerHTML = ROLE_REWARDS.map((r) => `<tr class="${state.roleLevel >= r.level ? "text-slate-100" : "text-slate-500"}"><td class="py-2 pr-3 font-bold">${r.level}</td><td class="py-2 pr-3 font-semibold">${r.item}</td><td class="py-2 text-xs">${r.recipe}</td></tr>`).join("");
+      }
+
+      function renderEvents() {
+        const q = (document.getElementById("eventSearchInput").value || "").toLowerCase().trim();
+        const list = EVENT_REWARDS.filter((ev) => ev.event.toLowerCase().includes(q) || ev.items.some((i) => i.toLowerCase().includes(q)));
+        document.getElementById("eventsGrid").innerHTML = list.map((ev) => `<div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5"><div class="text-sm font-bold text-amber-300">${ev.event}</div><ul class="list-disc list-inside text-xs text-slate-300 mt-1">${ev.items.map((i) => `<li>${i}</li>`).join("")}</ul></div>`).join("");
+      }
+
+      function renderAchievements() {
+        let count = 0;
+        document.getElementById("achievementsGrid").innerHTML = ACHIEVEMENTS.map((a) => {
+          const ok = a.check(state);
+          if (ok) count++;
+          return `<div class="rounded-xl p-3.5 border ${ok ? "bg-emerald-950/35 border-emerald-500/40" : "bg-slate-900/90 border-slate-800"}"><div class="flex items-center justify-between"><span class="text-sm font-bold text-white">${a.title}</span><span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${ok ? "bg-emerald-500/20 text-emerald-300" : "bg-slate-800 text-slate-400"}">${ok ? "Terbuka" : a.group}</span></div><p class="text-xs text-slate-400 mt-1">${a.desc}</p></div>`;
+        }).join("");
+        document.getElementById("achievementProgressText").textContent = `${count} / ${ACHIEVEMENTS.length} Terbuka`;
+      }
+
+      function completeMission(growlactusChoice) {
+        const sector = getCurrentSector();
+        const mult = Math.random() < getAyeAyeChance() ? 2 : 1;
+        state.miles += sector.milesBase * mult;
+        state.buckazoids += sector.bucksBase * mult;
+        state.voyages += 1;
+        const mName = state.activeMission ? state.activeMission.name : "Misi";
+        state.activeMission = null;
+        if (sector.isGrowlactus || mName === "Growlactus") {
+          const won = growlactusChoice !== undefined ? growlactusChoice : Math.random() >= 0.5;
+          if (won) { state.growlactusWins++; state.ascendedLandings++; state.sectorId = "heart"; }
+          else { state.growlactusLosses++; state.descendedLandings++; state.sectorId = "desolated"; }
+          document.getElementById("sectorSelect").value = state.sectorId;
+        }
+        addLog(`SUKSES ${mName}.`);
+        renderHeaderAndStats(); renderAchievements();
+      }
+
+      function executeNextStep() {
+        const m = state.activeMission;
+        if (!m) return;
+        const tool = m.steps[m.stepIndex];
+        if ((state.inventory[tool] || 0) <= 0) {
+          state.activeMission = null; state.airlockHits++; state.fuel = Math.max(0, state.fuel - getCurrentSector().fuelPenalty);
+          addLog(`GAGAL: Kehabisan ${tool}.`); renderHeaderAndStats(); renderAchievements(); return;
+        }
+        state.inventory[tool]--;
+        m.stepIndex++;
+        const failMult = (state.skillSpice ? 0.5 : 1) * (state.exquisiteScanner ? 0.85 : 1);
+        if (Math.random() < 0.12 * failMult) state.rep = Math.max(0, state.rep - 20);
+        if (state.rep <= 0) {
+          state.activeMission = null; state.airlockHits++; state.fuel = Math.max(0, state.fuel - getCurrentSector().fuelPenalty); state.rep = 100;
+          addLog("GAGAL: Reputasi 0%."); renderHeaderAndStats(); renderAchievements(); return;
+        }
+        if (m.stepIndex >= m.steps.length) completeMission();
+        else { renderHeaderAndStats(); renderTools(); }
+      }
+
+      document.getElementById("sectorSelect").innerHTML = SECTORS.map((s) => `<option value="${s.id}">${s.name} (${s.minRating})</option>`).join("");
+      document.getElementById("eventSelect").innerHTML = `<option value="None">Tanpa Event</option>` + EVENT_REWARDS.map((e) => `<option value="${e.event}">${e.event}</option>`).join("");
+      document.getElementById("missionSelect").innerHTML = MISSIONS.map((m, i) => `<option value="${i}">${m.name}</option>`).join("");
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.className = `tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${b.dataset.tab === target ? "bg-sky-500 text-slate-950" : "text-slate-300 hover:bg-slate-800"}`);
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("hidden", p.id !== `tab-${target}`));
+      }));
+
+      document.getElementById("sectorSelect").addEventListener("change", (e) => { state.sectorId = e.target.value; renderHeaderAndStats(); });
+      document.getElementById("eventSelect").addEventListener("change", (e) => { state.eventName = e.target.value; });
+      document.getElementById("missionSelect").addEventListener("change", renderHeaderAndStats);
+      document.getElementById("btnStartMission").addEventListener("click", () => {
+        if (state.fuel <= 0) return showToast("Fuel habis!");
+        const m = MISSIONS[Number(document.getElementById("missionSelect").value) || 0];
+        state.activeMission = { name: m.name, steps: [...m.steps], stepIndex: 0 };
+        renderHeaderAndStats();
+      });
+      document.getElementById("btnExecuteNextStep").addEventListener("click", executeNextStep);
+      document.getElementById("btnAutoRunMission").addEventListener("click", () => { let g = 0; while (state.activeMission && g++ < 25) executeNextStep(); renderTools(); });
+      document.getElementById("btnEmergencyWarp").addEventListener("click", () => { state.fuel = Math.max(0, state.fuel - 1); state.activeMission = null; renderHeaderAndStats(); });
+      document.getElementById("btnGrowlactusWin").addEventListener("click", () => completeMission(true));
+      document.getElementById("btnGrowlactusLose").addEventListener("click", () => completeMission(false));
+      document.getElementById("btnUseGalactibolt").addEventListener("click", () => { if (state.inventory["Galactibolt"] > 0) { state.inventory["Galactibolt"]--; state.hull = Math.min(100, state.hull + 35); renderHeaderAndStats(); renderTools(); }});
+      document.getElementById("btnUseSpaceMeds").addEventListener("click", () => { if (state.inventory["Space Meds"] > 0) { state.inventory["Space Meds"]--; state.crew = Math.min(100, state.crew + 35); renderHeaderAndStats(); renderTools(); }});
+      document.getElementById("btnUseStarSupplies").addEventListener("click", () => { if (state.inventory["Star Supplies"] > 0) { state.inventory["Star Supplies"]--; state.rep = Math.min(100, state.rep + 35); renderHeaderAndStats(); renderTools(); }});
+      document.getElementById("btnTickRecharge").addEventListener("click", () => { state.fuel++; renderHeaderAndStats(); });
+      document.getElementById("btnBuyGalacticGoodies").addEventListener("click", () => {
+        if (state.gems < 15000) return showToast("Gems kurang.");
+        state.gems -= 15000; state.fuel += 25;
+        [...TOOLS].sort(() => Math.random() - 0.5).slice(0, 5).forEach((t) => { state.inventory[t.id] = (state.inventory[t.id] || 0) + 5; });
+        renderTools(); renderHeaderAndStats();
+      });
+      document.getElementById("btnRestock10").addEventListener("click", () => { TOOLS.forEach((t) => { if ((state.inventory[t.id] || 0) < 10) state.inventory[t.id] = 10; }); renderTools(); });
+      document.getElementById("toggleSkillSpice").addEventListener("change", (e) => { state.skillSpice = e.target.checked; });
+      document.getElementById("toggleScanner").addEventListener("change", (e) => { state.exquisiteScanner = e.target.checked; });
+      document.getElementById("toggleCaptainDay").addEventListener("change", (e) => { state.captainDay = e.target.checked; renderRole(); });
+      document.getElementById("eventSearchInput").addEventListener("input", renderEvents);
+      document.getElementById("btnClearLog").addEventListener("click", () => { state.logs = []; renderLogs(); });
+      document.getElementById("btnResetSim").addEventListener("click", () => { state = defaultState(); renderAll(); });
+
+      function renderAll() { renderHeaderAndStats(); renderShipyard(); renderTools(); renderRole(); renderEvents(); renderAchievements(); renderLogs(); }
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
