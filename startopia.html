@@ -40,7 +40,7 @@ class="hidden sm:block w-64 px-3 py-1.5 text-sm rounded-lg bg-space-850 border b
 </header>
 
 <div id="top" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:grid lg:grid-cols-[260px_1fr] lg:gap-8">
-<aside id="sidebar" class="hidden lg:block sticky top-24 self-start max-h-[calc(100vh-7rem)] overflow-y-auto pr-2 space-y-1 text-sm">
+<aside id="sidebar" class="hidden lg:block fixed lg:sticky top-16 lg:top-24 left-0 z-40 w-64 lg:w-auto self-start max-h-[calc(100vh-4rem)] lg:max-h-[calc(100vh-7rem)] overflow-y-auto p-4 lg:p-0 lg:pr-2 space-y-1 text-sm bg-space-950 lg:bg-transparent border-r lg:border-r-0 border-slate-800">
 <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Contents</p>
 <a href="#misi" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">1. Types of Missions</a>
 <a href="#external" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">2. External Missions &amp; Encounters</a>
@@ -257,7 +257,9 @@ $('theme-toggle').addEventListener('click',()=>{htmlEl.classList.toggle('dark');
  try{localStorage.setItem('startopia-theme',htmlEl.classList.contains('dark')?'dark':'light')}catch(_){}
  syncTheme()});
 $('mobile-menu-btn').addEventListener('click',()=>{
- $('sidebar').classList.toggle('hidden');$('sidebar').classList.toggle('mb-6')});
+ $('sidebar').classList.toggle('hidden')});
+document.querySelectorAll('#sidebar a').forEach(a=>a.addEventListener('click',()=>{
+ if(window.innerWidth<1024)$('sidebar').classList.add('hidden')}));
 try{if(localStorage.getItem('startopia-theme')==='light')htmlEl.classList.remove('dark')}catch(_){}
 syncTheme();renderAll();
 </script>
