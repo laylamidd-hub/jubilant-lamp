@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Startopia — Growtopia Wiki (Bahasa Indonesia)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            space: {
+              950: '#070b14',
+              900: '#0d1424',
+              850: '#131d33',
+              800: '#1a2742',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .glass { background: rgba(13, 20, 36, 0.85); backdrop-filter: blur(12px); }
+    html:not(.dark) .glass { background: rgba(255, 255, 255, 0.9); }
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      background: rgba(129, 140, 248, 0.12);
+    }
+    html:not(.dark) .step-chip {
+      color: #3730a3;
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+    html.dark .step-chip { color: #e0e7ff; }
+    .scroll-mt-nav { scroll-margin-top: 5.5rem; }
+  </style>
+</head>
+<body class="bg-space-950 text-slate-100 antialiased transition-colors duration-200">
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Buka navigasi" class="lg:hidden p-2 rounded-lg border border-slate-700/70 hover:bg-slate-800/60">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="#top" class="flex items-center gap-2.5 font-bold tracking-tight text-base sm:text-lg truncate">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+          <span>Startopia <span class="text-cyan-400 font-semibold">Growtopia Wiki</span></span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="relative hidden sm:block w-64">
+          <input id="global-search" type="search" placeholder="Cari misi, alat, item, event..." class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg bg-space-850 border border-slate-700/80 text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+        </div>
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-700/80 bg-space-850 hover:border-cyan-400/60 transition">
+          <span id="theme-label">Mode Terang</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="top" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:grid lg:grid-cols-[260px_1fr] lg:gap-8">
+    <aside id="sidebar" class="hidden lg:block sticky top-24 self-start max-h-[calc(100vh-7rem)] overflow-y-auto pr-2 space-y-1 text-sm">
+      <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Daftar Isi</p>
+      <a href="#riwayat" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">1. Riwayat Pembaruan &amp; 2.0</a>
+      <a href="#kesehatan" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">2. Kesehatan &amp; Reputasi</a>
+      <a href="#blast" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">3. Starship Blast</a>
+      <a href="#alat" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">4. Daftar Alat (Tools)</a>
+      <a href="#komponen" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">5. Komponen &amp; Rating</a>
+      <a href="#misi" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">6. Jenis Misi &amp; Langkah</a>
+      <a href="#hadiah-event" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">7. Hadiah Event</a>
+      <a href="#peran" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">8. Peran Star Captain</a>
+      <a href="#pencapaian" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">9. Pencapaian (Achievements)</a>
+      <a href="#item-terkait" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">10. Item Terkait</a>
+    </aside>
+
+    <main class="space-y-12 min-w-0">
+      <section class="relative overflow-hidden rounded-2xl border border-slate-800 bg-space-900 p-6 sm:p-8 bg-gradient-to-br from-indigo-950/90 via-space-900 to-cyan-950/60">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">Panduan Lengkap</span>
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Rilis 1 Juli 2018 • 2.0: 1 Juni 2020</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">Startopia — Growtopia Wiki</h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-200 max-w-3xl">
+          Fitur di Growtopia untuk membangun kapal luar angkasa, mengelola kru, menyelesaikan perjalanan bintang (<em>star voyages</em>), serta membuka hadiah event dan peran Star Captain.
+        </p>
+      </section>
+
+      <div class="sm:hidden">
+        <input id="mobile-search" type="search" placeholder="Cari misi, alat, item, event..." class="w-full px-3.5 py-2 text-sm rounded-lg bg-space-850 border border-slate-700/80 text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400" />
+      </div>
+
+      <section id="riwayat" class="scroll-mt-nav space-y-4">
+        <h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">1. Riwayat Pembaruan &amp; Startopia 2.0</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <article class="p-5 rounded-xl bg-space-900 border border-slate-800 space-y-2">
+            <h3 class="font-semibold text-cyan-300 text-lg">Rilis Awal (1 Juli 2018)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Memperkenalkan paket <strong>Galactic Goodies</strong> seharga <strong>15.000 Gems</strong> berisi 25 Star Fuel dan 5 dari 12 alat: AI Brain, Cyborg Diplomat, Galactibolt, Gigablaster, Growton Torpedo, HyperShields, Quadriscanner, Space Meds, Star Supplies, Stellar Documents, Tactical Drone, dan Teleporter Charge.
+            </p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Hadir 6 sektor awal: <strong>Alpha Sector</strong>, <strong>Beta Sector</strong>, <strong>Delta Sector</strong>, <strong>Epsilon Sector</strong>, <strong>Galactic Nexus</strong>, dan <strong>Growlactus</strong> dengan syarat jarak tempuh dan rating kapal yang meningkat.
+            </p>
+          </article>
+          <article class="p-5 rounded-xl bg-space-900 border border-slate-800 space-y-2">
+            <h3 class="font-semibold text-indigo-300 text-lg">Startopia 2.0 (1 Juni 2020)</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Menambahkan pakaian serta item baru, dan dua sektor lanjutan: <strong>Heart of the Galaxy Sector / Ascended Universe</strong> (setelah mengalahkan Growlactus) dan <strong>Desolated Sector / Descended Universe</strong> (setelah kalah dari Growlactus).
+            </p>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Menyertakan 5 pencapaian baru serta <strong>Crystal Infused Sword</strong> dari penyelesaian pencapaian <em>Ascended Universe</em> (menang melawan Growlactus 500 kali) dan <em>Descended Universe</em> (kalah melawan Growlactus 500 kali).
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="kesehatan" class="scroll-mt-nav space-y-4">
+        <h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">2. Kesehatan Kapal/Kru &amp; Reputasi</h2>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-space-900 border border-slate-800">
+            <div class="text-xs font-semibold uppercase text-emerald-400">Kesehatan Kru</div>
+            <p class="mt-1.5 text-sm text-slate-300">Gunakan <strong>Space Meds</strong> saat rendah. Jika mencapai 1%, perjalanan gagal.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-space-900 border border-slate-800">
+            <div class="text-xs font-semibold uppercase text-cyan-400">Kesehatan Kapal (Hull)</div>
+            <p class="mt-1.5 text-sm text-slate-300">Gunakan <strong>Galactibolt</strong> untuk memperbaiki. Jika mencapai 1%, perjalanan gagal.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-space-900 border border-slate-800">
+            <div class="text-xs font-semibold uppercase text-amber-400">Reputasi</div>
+            <p class="mt-1.5 text-sm text-slate-300">Dipengaruhi kegagalan skill &amp; skenario. Gunakan <strong>Star Supplies</strong>. Mencapai 0% berarti gagal.</p>
+          </div>
+        </div>
+        <p class="text-sm text-slate-300">
+          Saat gagal, masukkan <strong>Star Fuel</strong> ke Starship Reactor (sesuai sektor) atau tunggu pengisian ulang otomatis: <strong>+1 Star Fuel setiap 10 menit</strong>.
+        </p>
+      </section>
+
+      <section id="blast" class="scroll-mt-nav space-y-4">
+        <h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">3. Starship Blast</h2>
+        <p class="text-sm text-slate-300">
+          Untuk memulai perjalanan bintang, gunakan <strong>Starship Blast</strong> guna membuat world kapal. Ukuran bervariasi, dengan <strong>Imperial Starship Blast</strong> sebagai yang terkecil.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-space-900 border border-slate-800 font-medium text-sm text-center">Imperial Starship Blast</div>
+          <div class="p-3.5 rounded-xl bg-space-900 border border-slate-800 font-medium text-sm text-center">Stellarix Starship Blast</div>
+          <div class="p-3.5 rounded-xl bg-space-900 border border-slate-800 font-medium text-sm text-center">Greezak Starship Blast</div>
+          <div class="p-3.5 rounded-xl bg-space-900 border border-slate-800 font-medium text-sm text-center">HyperTech Starship Blast</div>
+        </div>
+      </section>
+
+      <section id="alat" class="scroll-mt-nav space-y-4">
+        <h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">4. Daftar Alat (Tools)</h2>
+        <p class="text-sm text-slate-300">Disarankan membawa minimal 10 dari tiap alat sebelum berangkat.</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-space-900">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-space-850 text-slate-300 border-b border-slate-800">
+              <tr>
+                <th class="py-3 px-4 font-semibold">Alat</th>
+                <th class="py-3 px-4 font-semibold">Fungsi</th>
+              </tr>
+            </thead>
+            <tbody id="tools-tbody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="komponen" class="scroll-mt-nav space-y-5">
+        <h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">5. Komponen, Upgrade &amp; Rating</h2>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-space-900 border border-slate-800">
+            <h3 class="font-semibold text-cyan-300">Reactor</h3>
+            <p class="mt-1 text-sm text-slate-300">Mengisi ulang Star Fuel.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-space-900 border border-slate-800">
+            <h3 class="font-semibold text-cyan-300">Viewscreen</h3>
+            <p class="mt-1 text-sm text-slate-300">Menampilkan Star Captain Skill, peralatan &amp; rank (Mk.I–III), rating kapal, jarak Star Miles, dan syarat sektor berikutnya.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-space-900 border border-slate-800">
+            <h3 class="font-semibold text-cyan-300">Helm</h3>
+            <p class="mt-1 text-sm text-slate-300">Memulai perjalanan bintang (<em>wrench</em> lalu klik <em>Begin a Star Voyage</em>).</p>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-space-900 border border-slate-800">
+            <h4 class="font-semibold text-indigo-300">Tactical Consoles</h4>
+            <p class="mt-1 text-slate-300">Mengurangi kegagalan skill reputasi (Bastion Tactical Console Mk.I–III). Tidak memengaruhi rating.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-space-900 border border-slate-800">
+            <h4 class="font-semibold text-indigo-300">Science Station</h4>
+            <p class="mt-1 text-slate-300">Mengurangi kegagalan skill kesehatan kapal (Oracle Science Station Mk.I–III). Tidak memengaruhi rating.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-space-900 border border-slate-800">
+            <h4 class="font-semibold text-indigo-300">Life Support</h4>
+            <p class="mt-1 text-sm text-slate-300">Mengurangi kegagalan skill kesehatan kru (Vitahope Life Support System Mk.I–III). Tidak memengaruhi rating.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-semibold text-lg">Tabel Rating Peralatan Kapal</h3>
+          <div class="flex flex-wrap gap-1.5" id="tier-filters">
+            <button type="button" data-tier="ALL" class="tier-btn px-3 py-1 text-xs rounded-lg bg-cyan-500 text-slate-950 font-semibold">Semua</button>
+            <button type="button" data-tier="Imperial" class="tier-btn px-3 py-1 text-xs rounded-lg bg-space-850 border border-slate-700">Imperial</button>
+            <button type="button" data-tier="Stellarix" class="tier-btn px-3 py-1 text-xs rounded-lg bg-space-850 border border-slate-700">Stellarix</button>
+            <button type="button" data-tier="Greezak" class="tier-btn px-3 py-1 text-xs rounded-lg bg-space-850 border border-slate-700">Greezak</button>
+            <button type="button" data-tier="HyperTech" class="tier-btn px-3 py-1 text-xs rounded-lg bg-space-850 border border-slate-700">HyperTech</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-space-900 max-h-96">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-space-850 text-slate-300 border-b border-slate-800 sticky top-0">
+              <tr>
+                <th class="py-2.5 px-4 font-semibold">Peralatan</th>
+                <th class="py-2.5 px-4 font-semibold">Rating</th>
+              </tr>
+            </thead>
+            <tbody id="equipment-tbody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="misi" class="scroll-mt-nav space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-slate-800 pb-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold">6. Jenis Misi &amp; Urutan Langkah</h2>
+            <p class="text-sm text-slate-400">Urutan alat yang disarankan untuk menyelesaikan tiap skenario.</p>
+          </div>
+          <span id="mission-count" class="text-xs font-medium px-2.5 py-1 rounded-full bg-space-850 border border-slate-700 text-cyan-300"></span>
+        </div>
+        <div id="missions-grid" class="grid sm:grid-cols-2 gap-3.5"></div>
+      </section>
+
+      <section id="hadiah-event" class="scroll-mt-nav space-y-4">
+        <h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">7. Hadiah Event (Event-related Rewards)</h2>
+        <p class="text-sm text-slate-300">
+          Hadiah event tidak dijamin selalu muncul; pemain tetap bisa memperoleh hadiah normal.
+        </p>
+        <div id="events-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </section>
+
+      <section id="peran" class="scroll-mt-nav space-y-4">
+        <h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">8. Peran Star Captain</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Diperkenalkan pada pembaruan <em>Role Up!</em> (17 September 2018) melalui perintah <code class="px-1.5 py-0.5 rounded bg-space-850 text-cyan-300">/roles</code>. Pada <strong>Star Captain Day</strong>, poin quest naik 25% dan penyelesaian pertama memberi 1 Growtoken.
+        </p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-space-900 border border-slate-800 space-y-2">
+            <h3 class="font-semibold text-cyan-300">Quest Star Captain</h3>
+            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+              <li>Kirim 2 Buckazoids</li>
+              <li>Gunakan 5 Star Tool tertentu</li>
+              <li>Gunakan 20 Star Tool apa pun</li>
+              <li>Selesaikan 2–5 Star Voyage</li>
+            </ul>
+            <h4 class="font-semibold text-indigo-300 pt-2">Bonus Aye Aye Captain</h4>
+            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+              <li>Lv 2: 0,5% peluang ganda Buckazoids &amp; Starmiles</li>
+              <li>Lv 4: 1% • Lv 6: 1,5% • Lv 8: 2%</li>
+              <li>Lv 10: 3% + Flag &amp; skin unik Star Captain</li>
+            </ul>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-800 bg-space-900">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-space-850 text-slate-300 border-b border-slate-800">
+                <tr>
+                  <th class="py-2.5 px-3 font-semibold">Item / Hadiah</th>
+                  <th class="py-2.5 px-3 font-semibold">Syarat / Resep</th>
+                </tr>
+              </thead>
+              <tbody id="role-rewards-tbody" class="divide-y divide-slate-800/80"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="pencapaian" class="scroll-mt-nav space-y-4">
+        <h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">9. Pencapaian (Achievements)</h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-space-900 border border-slate-800 space-y-2.5">
+            <h3 class="font-semibold text-cyan-300">Original</h3>
+            <dl class="space-y-2 text-sm">
+              <div><dt class="font-medium text-white">Deadly Vacuum</dt><dd class="text-slate-300">Jatuh ke Starship Airlock 100 kali.</dd></div>
+              <div><dt class="font-medium text-white">Star Hoarder</dt><dd class="text-slate-300">Menemukan 5 item pakaian Startopian.</dd></div>
+              <div><dt class="font-medium text-white">Star Bling</dt><dd class="text-slate-300">Memiliki HyperTech Starship maksimal dengan seluruh komponen.</dd></div>
+              <div><dt class="font-medium text-white">Master Star Captain</dt><dd class="text-slate-300">Mencapai level 10 pada spesialisasi Star Captain.</dd></div>
+            </dl>
+          </div>
+          <div class="p-4 rounded-xl bg-space-900 border border-slate-800 space-y-2.5">
+            <h3 class="font-semibold text-indigo-300">Startopia 2.0</h3>
+            <dl class="space-y-2 text-sm">
+              <div><dt class="font-medium text-white">Ascended</dt><dd class="text-slate-300">Mendaratkan kapal di planet Ascended.</dd></div>
+              <div><dt class="font-medium text-white">Descended</dt><dd class="text-slate-300">Mendaratkan kapal di planet Descended.</dd></div>
+              <div><dt class="font-medium text-white">Ascended Universe</dt><dd class="text-slate-300">Mendaratkan 500 kapal di planet Ascended.</dd></div>
+              <div><dt class="font-medium text-white">Descended Universe</dt><dd class="text-slate-300">Mendaratkan 500 kapal di planet Descended.</dd></div>
+              <div><dt class="font-medium text-white">Interstellar Tycoon</dt><dd class="text-slate-300">Menyelesaikan Ascended Universe dan Descended Universe.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="item-terkait" class="scroll-mt-nav space-y-4 pb-8">
+        <h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">10. Item Terkait</h2>
+        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-space-900">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-space-850 text-slate-300 border-b border-slate-800">
+              <tr>
+                <th class="py-3 px-4 font-semibold">Item</th>
+                <th class="py-3 px-4 font-semibold">Tipe</th>
+                <th class="py-3 px-4 font-semibold">Fungsi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80">
+              <tr>
+                <td class="py-3 px-4 font-medium text-white">Exquisite Scanner</td>
+                <td class="py-3 px-4 text-slate-300">Pakaian (tangan)</td>
+                <td class="py-3 px-4 text-slate-300">Mengurangi peluang gagal skill dengan persentase yang tidak diketahui.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium text-white">Skill Spice</td>
+                <td class="py-3 px-4 text-slate-300">Konsumsi</td>
+                <td class="py-3 px-4 text-slate-300">Mengurangi peluang gagal skill sebesar 50%.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const TOOLS = [
+      ['AI Brain', 'Melihat tingkat keberhasilan perjalanan bintang, melindungi dari serangan komputer, dan menyerang musuh dengan teknologi.'],
+      ['Cyborg Diplomat', 'Berbicara dengan alien dan menyelesaikan konflik. Tidak selalu berhasil.'],
+      ['Galactibolt', 'Memperbaiki kapal pemain saat rusak.'],
+      ['Gigablaster', 'Bertahan melawan alien yang menyerang kru kapal.'],
+      ['Growton Torpedo', 'Melawan kapal lain, monster raksasa, dan bertahan dari serangan ke kapal.'],
+      ['HyperShields', 'Melindungi perisai kapal dari serangan alien dan bertahan saat ditembaki musuh.'],
+      ['Quadriscanner', 'Memindai informasi penting (misalnya memindai harta karun).'],
+      ['Space Meds', 'Menyembuhkan kru saat kesehatannya rendah.'],
+      ['Star Supplies', 'Meningkatkan reputasi dan mengalihkan perhatian monster.'],
+      ['Stellar Documents', 'Menangani situasi diplomatik yang sensitif.'],
+      ['Tactical Drone', 'Memindai sekitar kapal; paling sering dipakai di awal misi.'],
+      ['Teleporter Charge', 'Mengirim kru ke perjalanan. Dibutuhkan di sebagian besar misi.'],
+      ['Star Tool Background', 'Tidak bisa didapatkan; ikon saat alat kurang atau tidak tersedia.'],
+      ['Star Fuel', 'Memulai misi; terpakai saat Emergency Warp atau mundur paksa (hull/kru/rep 0%).']
+    ];
+
+    const EQUIPMENT = [
+      ['Imperial Starship Helm - Mk.I', 30], ['Imperial Starship Viewscreen - Mk.I', 30], ['Imperial Starship Reactor - Mk.I', 30],
+      ['Imperial Starship Helm - Mk.II', 200], ['Imperial Starship Viewscreen - Mk.II', 200], ['Imperial Starship Reactor - Mk.II', 200],
+      ['Imperial Starship Helm - Mk.III', 280], ['Imperial Starship Viewscreen - Mk.III', 280], ['Imperial Starship Reactor - Mk.III', 280],
+      ['Stellarix Union Starship Helm - Mk.I', 720], ['Stellarix Union Starship Viewscreen - Mk.I', 720], ['Stellarix Union Starship Reactor - Mk.I', 720],
+      ['Stellarix Union Starship Helm - Mk.II', 900], ['Stellarix Union Starship Viewscreen - Mk.II', 900], ['Stellarix Union Starship Reactor - Mk.II', 900],
+      ['Stellarix Union Starship Helm - Mk.III', 1080], ['Stellarix Union Starship Viewscreen - Mk.III', 1080], ['Stellarix Union Starship Reactor - Mk.III', 1080],
+      ['Greezak Horde Starship Helm - Mk.I', 2000], ['Greezak Horde Starship Viewscreen - Mk.I', 2000], ['Greezak Horde Starship Reactor - Mk.I', 2000],
+      ['Greezak Horde Starship Helm - Mk.II', 2310], ['Greezak Horde Starship Viewscreen - Mk.II', 2310], ['Greezak Horde Starship Reactor - Mk.II', 2310],
+      ['Greezak Horde Starship Helm - Mk.III', 2640], ['Greezak Horde Starship Viewscreen - Mk.III', 2640], ['Greezak Horde Starship Reactor - Mk.III', 2640],
+      ['HyperTech Starship Helm - Mk.I', 4200], ['HyperTech Starship Viewscreen - Mk.I', 4200], ['HyperTech Starship Reactor - Mk.I', 4200],
+      ['HyperTech Starship Helm - Mk.II', 4690], ['HyperTech Starship Viewscreen - Mk.II', 4690], ['HyperTech Starship Reactor - Mk.II', 4690],
+      ['HyperTech Starship Helm - Mk.III', 5200], ['HyperTech Starship Viewscreen - Mk.III', 5200], ['HyperTech Starship Reactor - Mk.III', 5200]
+    ];
+
+    const MISSIONS = [
+      ['Set a Course', ['Tactical Drone', 'Stellar Documents']],
+      ['Parasite Hunt (Rebel, Bug, Spider, Smuggler, Xenoid, Hive, Pirate, Greezak, Robot Hunt)', ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'Gigablaster', 'Teleporter Charge']],
+      ['Warp Data (Pilot, Warfare, Storm, Collision, Asteroid, Skeleton, Moon, Cargo, Energy, Devastation, Radiation, Weapons, Debris, Literary Data)', ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'Teleporter Charge', 'Stellar Documents']],
+      ['Rebel Attack (Alien, Mafia, Greezak, Robot, Pirate, Junker, Smuggler, Volcanix, Xenoid Attack)', ['Tactical Drone', 'HyperShields', 'Growton Torpedo', 'Growton Torpedo']],
+      ['A Challenge?!', ['Tactical Drone', 'HyperShields', 'HyperShields', 'HyperShields', 'HyperShields']],
+      ['Outpost Attack / One Angry Ship', ['Tactical Drone', 'Growton Torpedo', 'Cyborg Diplomat', 'Teleporter Charge', 'Stellar Documents', 'Teleporter Charge']],
+      ['Solar Impact!', ['HyperShields', 'Galactibolt', 'Space Meds', 'AI Brain', 'Tactical Drone']],
+      ['Salvage Run / Windy Days', ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'Teleporter Charge']],
+      ['Starachnid Attack', ['Tactical Drone', 'Growton Torpedo', 'Star Supplies', 'Growton Torpedo', 'Gigablaster']],
+      ['Miner Rescue', ['Galactibolt', 'Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'Teleporter Charge', 'Teleporter Charge']],
+      ['Hunter and Prey', ['Tactical Drone', 'AI Brain', 'Teleporter Charge', 'Gigablaster', 'Teleporter Charge']],
+      ['Life Pod', ['Teleporter Charge', 'Quadriscanner', 'Space Meds', 'Star Supplies']],
+      ['Ancient Temple', ['Tactical Drone', 'Cyborg Diplomat', 'Star Supplies', 'Stellar Documents']],
+      ['Dark Ship', ['Tactical Drone', 'Teleporter Charge', 'AI Brain', 'Growton Torpedo', 'Growton Torpedo']],
+      ['Experimental Salvage', ['Tactical Drone', 'Teleporter Charge', 'Teleporter Charge', 'Teleporter Charge']],
+      ['Ship Rescue', ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'Space Meds', 'Teleporter Charge']],
+      ['Bad Taste', ['Teleporter Charge', 'Cyborg Diplomat', 'Stellar Documents', 'Gigablaster']],
+      ['A Strange One', ['Tactical Drone', 'Cyborg Diplomat', 'Galactibolt', 'AI Brain', 'Stellar Documents']],
+      ['Skeleton Crew', ['Teleporter Charge', 'Quadriscanner', 'AI Brain', 'Stellar Documents']],
+      ['Tasty Cakes', ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'AI Brain', 'Quadriscanner', 'Gigablaster', 'Teleporter Charge']],
+      ['Ghost Ship', ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'Cyborg Diplomat', 'Stellar Documents', 'Teleporter Charge']],
+      ['Giant Skeleton', ['Tactical Drone', 'AI Brain', 'HyperShields', 'Star Supplies']],
+      ['Cryonite Crisis', ['Teleporter Charge', 'Quadriscanner', 'Gigablaster', 'Quadriscanner', 'AI Brain', 'AI Brain', 'HyperShields', 'Stellar Documents', 'Teleporter Charge']],
+      ["Pit O' Trouble", ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'Gigablaster', 'Teleporter Charge', 'Growton Torpedo']],
+      ['Close Encounter', ['Tactical Drone', 'AI Brain', 'Cyborg Diplomat', 'Cyborg Diplomat', 'Quadriscanner', 'AI Brain']],
+      ['Boarding Party', ['Quadriscanner', 'Gigablaster', 'Gigablaster']],
+      ['Taking Aim', ['Tactical Drone', 'Teleporter Charge', 'Gigablaster', 'Teleporter Charge']],
+      ['Junk Punks', ['AI Brain', 'Tactical Drone', 'Growton Torpedo', 'AI Brain']],
+      ['Escape Pod', ['Tactical Drone', 'HyperShields', 'Teleporter Charge', 'Quadriscanner', 'Gigablaster', 'Space Meds', 'Quadriscanner', 'Teleporter Charge', 'Growton Torpedo']],
+      ['Growlactus', ['Tactical Drone', 'HyperShields', 'Growton Torpedo', 'Cyborg Diplomat', 'Gigablaster', 'AI Brain', 'Teleporter Charge', 'Quadriscanner', 'Gigablaster', 'Teleporter Charge']],
+      ['Xenoid / Junker / Rebel / Raider / Pirate Duel', ['Tactical Drone', 'HyperShields', 'Growton Torpedo', 'AI Brain', 'Growton Torpedo']],
+      ['Space Station / Moon / Cargo Ship / Mining Colony Extermination', ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'Star Supplies', 'Gigablaster', 'Stellar Documents']],
+      ['Shadow Stalkers', ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'AI Brain', 'Gigablaster', 'Teleporter Charge', 'Quadriscanner', 'Teleporter Charge', 'Growton Torpedo']],
+      ['Planet Calamity', ['Tactical Drone', 'Teleporter Charge', 'AI Brain', 'Teleporter Charge', 'HyperShields', 'Growton Torpedo', 'Teleporter Charge']],
+      ['Scientific Outpost / Missile Base / Mining Colony / Moon Base Delivery', ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'Gigablaster', 'Star Supplies', 'Teleporter Charge']],
+      ["Who's There? / She's Gonna Blow!", ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'AI Brain', 'Quadriscanner', 'Gigablaster', 'Teleporter Charge']],
+      ['Doing The Right Thing! / Secret Stash', ['Tactical Drone', 'HyperShields', 'Teleporter Charge', 'Gigablaster', 'Quadriscanner', 'Teleporter Charge']],
+      ['Putting Down Roots', ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'Cyborg Diplomat', 'Stellar Documents', 'Star Supplies']],
+      ['Daydreamer', ['Tactical Drone', 'Cyborg Diplomat', 'Cyborg Diplomat', 'Gigablaster']],
+      ['A Tasty Bite', ['Tactical Drone', 'Cyborg Diplomat', 'Galactibolt', 'Quadriscanner', 'AI Brain', 'Galactibolt', 'Growton Torpedo']],
+      ['Asteroid / Cargo Ship / Mining Colony / Space Station / Moon Rescue', ['Tactical Drone', 'Teleporter Charge', 'Cyborg Diplomat', 'Space Meds', 'Stellar Documents']],
+      ['Planet Of Echoes', ['Tactical Drone', 'Cyborg Diplomat', 'Teleporter Charge', 'Quadriscanner', 'Gigablaster', 'Teleporter Charge']],
+      ['Prevent War', ['HyperShields', 'Tactical Drone', 'Cyborg Diplomat', 'Teleporter Charge', 'Stellar Documents', 'Galactibolt', 'Star Supplies']],
+      ['Stuck In The Middle', ['Tactical Drone', 'HyperShields', 'AI Brain', 'Cyborg Diplomat', 'AI Brain']],
+      ['Space Detective', ['Tactical Drone', 'Teleporter Charge', 'Stellar Documents', 'Growton Torpedo']],
+      ['Doctor In The House!', ['Tactical Drone', 'Cyborg Diplomat', 'Space Meds', 'Gigablaster', 'Cyborg Diplomat']],
+      ['Space Junk / Asteroid / Radiation / Rocket Parts Cleanup', ['Tactical Drone', 'HyperShields', 'Growton Torpedo', 'HyperShields', 'Stellar Documents']],
+      ['Gross Mistake', ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'Gigablaster', 'Star Supplies', 'Teleporter Charge']],
+      ['Relic Data / Mineral Data / Weird Contraption', ['Tactical Drone', 'Teleporter Charge', 'Quadriscanner', 'Teleporter Charge', 'Stellar Documents']],
+      ['Blackout', ['Galactibolt', 'Tactical Drone', 'HyperShields', 'Growton Torpedo', 'Growton Torpedo', 'Galactibolt']],
+      ['Lonely Little Droid', ['Cyborg Diplomat', 'Teleporter Charge', 'Star Supplies', 'Quadriscanner', 'Gigablaster']],
+      ['Doing The Job!', ['Tactical Drone', 'Cyborg Diplomat', 'Teleporter Charge', 'Star Supplies', 'Stellar Documents', 'Teleporter Charge']],
+      ['Space Opera', ['Tactical Drone', 'Teleporter Charge', 'Cyborg Diplomat', 'Cyborg Diplomat', 'Gigablaster', 'Stellar Documents']],
+      ['A New Home', ['Tactical Drone', 'Cyborg Diplomat', 'Growton Torpedo', 'Cyborg Diplomat', 'Star Supplies', 'Space Meds', 'HyperShields', 'Growton Torpedo', 'Cyborg Diplomat']]
+    ];
+
+    const EVENTS = [
+      ['Anniversary Week', ['Battlegrid Helmet (Heart of the Galaxy & Desolated Waste)', 'Polka-Dot Ball (Epsilon)', 'Radical Stage (Growlactus & Heart of the Galaxy)']],
+      ['UbiWeek', ['UbiToken ×8 (Semua sektor)']],
+      ['Lunar New Year', ['Oxen Battle Helm (Delta)']],
+      ["Valentine's Week", ['Swan Boat (Heart of the Galaxy)', 'Centaur Legs (Heart of the Galaxy)']],
+      ["St. Patrick's Week", ['Money Hair (Semua sektor)', 'The Brat (Heart of the Galaxy)']],
+      ['Easter Week', ['Top Carrot Cut (Heart of the Galaxy)']],
+      ['Grow4Good Week', ['Giving Growaxe (Semua sektor)', 'Sgt. Stubs (125.000.000 poin)', 'Heli-Cap-tor (90.000.000 poin)']],
+      ['Mayo Week', ['Calavera Skull (Semua sektor)']],
+      ['Super Pineapple Party', ['Pineapple Trooper Helmet (Delta)', 'Pineapple Disco Ball (Heart of the Galaxy)', 'Pineapple Shoulder Cannon (Epsilon)']],
+      ['Pegasus Pursuit', ['Pegasus Chest (Semua sektor)']],
+      ['SummerFest', ['Parrot Dude! (Epsilon, Galactic Nexus, Heart of the Galaxy, Desolated Waste)', 'Starfish Leash (Epsilon & Galactic Nexus)', 'Summer Glider (Delta, Epsilon, Desolated Waste)', 'Sun Headband (Semua sektor)']],
+      ['Harvest Festival', ['Dewi Sri Statue (Semua sektor)']],
+      ['Wonder Week', ['Growtopia Fried Wings (Heart of the Galaxy)', 'Robot Lord Cape (Growlactus)', 'Solar Surfer (Heart of the Galaxy)', 'Super Speeder (Semua sektor)', 'Synthwave Shoes (Semua sektor)', "Pop Idol's Shin-kal (Heart of the Galaxy)"]],
+      ['Halloween Week', ['Jolly Jelly (Heart of the Galaxy & Desolated Waste)', 'Lost Startopian Helmet (Heart of the Galaxy & Desolated Waste)']],
+      ['Thanksgiving Week', ['Marty Jacket (Semua sektor)']],
+      ['WinterFest', ['Candy Cane Horns (Heart of the Galaxy)', 'Malanka Mask (Semua sektor)']]
+    ];
+
+    const ROLE_REWARDS = [
+      ["Star Captain's Hat", 'Langsung didapat saat mencapai Level 1.'],
+      ['Space Rock', 'Peluang hadiah perjalanan bintang setelah Level 3.'],
+      ['Star Tool Nanoforge', 'Craftable setelah Level 4: 10 Space Rock + 5 Bio-Waste + 5 Primordial Ooze di Chemical Combiner.'],
+      ['Starship Packing Crate', 'Peluang hadiah setelah Level 5.'],
+      ['HyperTech Multi-Jet Energy Pulser', 'Peluang hadiah setelah Level 6.'],
+      ['Encapsulated Galaxy', 'Peluang hadiah setelah Level 7.'],
+      ['Energy Capsule', 'Peluang hadiah setelah Level 9.'],
+      ['Starship Turbo Fan', 'Peluang hadiah setelah Level 10.']
+    ];
+
+    let activeTier = 'ALL';
+    let searchQuery = '';
+
+    function renderTools() {
+      const q = searchQuery.toLowerCase();
+      const rows = TOOLS.filter(([n, u]) => !q || n.toLowerCase().includes(q) || u.toLowerCase().includes(q));
+      document.getElementById('tools-tbody').innerHTML = rows.map(([n, u]) => `
+        <tr><td class="py-2.5 px-4 font-medium text-white whitespace-nowrap">${n}</td><td class="py-2.5 px-4 text-slate-300">${u}</td></tr>
+      `).join('') || '<tr><td colspan="2" class="py-4 px-4 text-slate-400">Tidak ada alat yang cocok.</td></tr>';
+    }
+
+    function renderEquipment() {
+      const q = searchQuery.toLowerCase();
+      const rows = EQUIPMENT.filter(([name]) => {
+        const tierMatch = activeTier === 'ALL' || name.startsWith(activeTier);
+        const qMatch = !q || name.toLowerCase().includes(q);
+        return tierMatch && qMatch;
+      });
+      document.getElementById('equipment-tbody').innerHTML = rows.map(([name, rating]) => `
+        <tr><td class="py-2 px-4 text-slate-200">${name}</td><td class="py-2 px-4 font-semibold text-cyan-300">${rating.toLocaleString('id-ID')}</td></tr>
+      `).join('') || '<tr><td colspan="2" class="py-4 px-4 text-slate-400">Tidak ada peralatan yang cocok.</td></tr>';
+    }
+
+    function renderMissions() {
+      const q = searchQuery.toLowerCase();
+      const filtered = MISSIONS.filter(([name, steps]) =>
+        !q || name.toLowerCase().includes(q) || steps.some(s => s.toLowerCase().includes(q))
+      );
+      document.getElementById('mission-count').textContent = `${filtered.length} / ${MISSIONS.length} misi`;
+      document.getElementById('missions-grid').innerHTML = filtered.map(([name, steps]) => `
+        <article class="p-4 rounded-xl bg-space-900 border border-slate-800 space-y-2.5">
+          <h3 class="font-semibold text-sm text-white">${name}</h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${steps.map((s, i) => `<span class="step-chip">${i + 1}. ${s}</span>`).join('')}
+          </div>
+        </article>
+      `).join('') || '<p class="text-sm text-slate-400 col-span-full">Tidak ada misi yang cocok.</p>';
+    }
+
+    function renderEvents() {
+      const q = searchQuery.toLowerCase();
+      const filtered = EVENTS.filter(([ev, items]) =>
+        !q || ev.toLowerCase().includes(q) || items.some(it => it.toLowerCase().includes(q))
+      );
+      document.getElementById('events-grid').innerHTML = filtered.map(([ev, items]) => `
+        <article class="p-4 rounded-xl bg-space-900 border border-slate-800 space-y-2">
+          <h3 class="font-semibold text-amber-300">${ev}</h3>
+          <ul class="list-disc list-inside text-xs sm:text-sm text-slate-300 space-y-1">
+            ${items.map(it => `<li>${it}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('') || '<p class="text-sm text-slate-400 col-span-full">Tidak ada event yang cocok.</p>';
+    }
+
+    function renderRoleRewards() {
+      document.getElementById('role-rewards-tbody').innerHTML = ROLE_REWARDS.map(([item, desc]) => `
+        <tr><td class="py-2.5 px-3 font-medium text-white">${item}</td><td class="py-2.5 px-3 text-slate-300">${desc}</td></tr>
+      `).join('');
+    }
+
+    function setSearch(val) {
+      searchQuery = val;
+      const g = document.getElementById('global-search');
+      const m = document.getElementById('mobile-search');
+      if (g && g.value !== val) g.value = val;
+      if (m && m.value !== val) m.value = val;
+      renderTools();
+      renderEquipment();
+      renderMissions();
+      renderEvents();
+    }
+
+    document.getElementById('global-search').addEventListener('input', e => setSearch(e.target.value));
+    document.getElementById('mobile-search').addEventListener('input', e => setSearch(e.target.value));
+
+    document.querySelectorAll('.tier-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTier = btn.dataset.tier;
+        document.querySelectorAll('.tier-btn').forEach(b => {
+          b.className = 'tier-btn px-3 py-1 text-xs rounded-lg bg-space-850 border border-slate-700';
+        });
+        btn.className = 'tier-btn px-3 py-1 text-xs rounded-lg bg-cyan-500 text-slate-950 font-semibold';
+        renderEquipment();
+      });
+    });
+
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+    function syncThemeUI() {
+      const isDark = htmlEl.classList.contains('dark');
+      themeLabel.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+      document.body.className = isDark
+        ? 'bg-space-950 text-slate-100 antialiased transition-colors duration-200'
+        : 'bg-slate-50 text-slate-900 antialiased transition-colors duration-200';
+    }
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      try { localStorage.setItem('startopia-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light'); } catch (_) {}
+      syncThemeUI();
+    });
+
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      sidebar.classList.toggle('hidden');
+      sidebar.classList.toggle('mb-6');
+    });
+
+    try {
+      const saved = localStorage.getItem('startopia-theme');
+      if (saved === 'light') htmlEl.classList.remove('dark');
+    } catch (_) {}
+
+    syncThemeUI();
+    renderTools();
+    renderEquipment();
+    renderMissions();
+    renderEvents();
+    renderRoleRewards();
+  </script>
+</body>
+</html>
