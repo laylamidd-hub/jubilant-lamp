@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide: Crime — Growtopia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},
+colors:{space:{950:'#070b14',900:'#0d1424',850:'#131d33',800:'#1a2742'}}}}};
+</script>
+<style>
+body{font-family:'Inter',system-ui,sans-serif}
+.glass{background:rgba(13,20,36,.85);backdrop-filter:blur(12px)}
+html:not(.dark) .glass{background:rgba(255,255,255,.9)}
+.step-chip{display:inline-flex;padding:.2rem .55rem;border-radius:9999px;font-size:.75rem;font-weight:500;
+border:1px solid rgba(244,63,94,.35);background:rgba(244,63,94,.12);color:#ffe4e6}
+html:not(.dark) .step-chip{color:#9f1239;background:#fff1f2;border-color:#fecdd3}
+.scroll-mt-nav{scroll-margin-top:5.5rem}
+</style>
+</head>
+<body class="bg-space-950 text-slate-100 antialiased">
+
+<header class="sticky top-0 z-40 glass border-b border-slate-800/80">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<button id="mobile-menu-btn" type="button" aria-label="Buka navigasi" class="lg:hidden p-2 rounded-lg border border-slate-700/70">☰</button>
+<a href="#top" class="flex items-center gap-2.5 font-bold text-base sm:text-lg truncate">
+<span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+<span>Guide: Crime</span></a>
+</div>
+<div class="flex items-center gap-2 sm:gap-3">
+<input id="global-search" type="search" placeholder="Cari villain, kartu, elemen..."
+class="hidden sm:block w-64 px-3 py-1.5 text-sm rounded-lg bg-space-850 border border-slate-700/80 placeholder-slate-400 focus:outline-none focus:border-rose-400">
+<button id="theme-toggle" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-700/80 bg-space-850">
+<span id="theme-label">Mode Terang</span></button>
+</div></div>
+</header>
+
+<div id="top" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 lg:grid lg:grid-cols-[260px_1fr] lg:gap-8">
+<aside id="sidebar" class="hidden lg:block sticky top-24 self-start max-h-[calc(100vh-7rem)] overflow-y-auto pr-2 space-y-1 text-sm">
+<p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Contents</p>
+<a href="#mulai" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">1. Cara Mulai</a>
+<a href="#aturan" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">2. Crimefighting Rules</a>
+<a href="#elemen" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">3. Elemen &amp; Counter</a>
+<a href="#kartu" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">4. Superpower Cards</a>
+<a href="#villains" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">5. Villains</a>
+<a href="#supervillains" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">6. Supervillains</a>
+<a href="#event" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">7. Event Supervillains</a>
+<a href="#pencapaian" class="block px-3 py-1.5 rounded-lg hover:bg-slate-800/70">8. Achievements</a>
+</aside>
+
+<main class="space-y-12 min-w-0">
+<section class="rounded-2xl border border-slate-800 p-6 sm:p-8 bg-gradient-to-br from-rose-950/90 via-space-900 to-indigo-950/60">
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30">Guide: Villains</span>
+<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Rilis 20 Februari 2015</span>
+</div>
+<h1 class="text-2xl sm:text-4xl font-extrabold text-white">Guide: Crime</h1>
+<p class="mt-2 text-sm sm:text-base text-slate-200">Lawan villain pakai 5 Superpower Cards. Menang dapat hadiah, Henchman, dan progres pencapaian crime.</p>
+</section>
+
+<input id="mobile-search" type="search" placeholder="Cari villain, kartu, elemen..."
+class="sm:hidden w-full px-3.5 py-2 text-sm rounded-lg bg-space-850 border border-slate-700/80 placeholder-slate-400 focus:outline-none focus:border-rose-400">
+
+<section id="mulai" class="scroll-mt-nav space-y-4">
+<h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">1. Cara Mulai</h2>
+<div class="grid sm:grid-cols-3 gap-4">
+<div class="p-4 rounded-xl bg-space-900 border border-slate-800"><h3 class="font-semibold text-rose-300">Crime Wave</h3>
+<p class="mt-1 text-sm text-slate-300">Paket di Store <strong>5.000 Gems</strong>: 1 Crime Wave + 25 kartu (5 dari 5 jenis acak). Crime Wave memanggil <strong>4 villain acak</strong> ke world.</p></div>
+<div class="p-4 rounded-xl bg-space-900 border border-slate-800"><h3 class="font-semibold text-rose-300">Henchman</h3>
+<p class="mt-1 text-sm text-slate-300">Dipakai untuk memanggil <strong>1 villain acak</strong>. Juga bisa muncul dari event Crime in Progress.</p></div>
+<div class="p-4 rounded-xl bg-space-900 border border-slate-800"><h3 class="font-semibold text-rose-300">Mulai Bertarung</h3>
+<p class="mt-1 text-sm text-slate-300">Berdiri dekat villain lalu tap dia, pilih <strong>5 Superpower Cards</strong>. Villain hanya bertahan <strong>24 jam</strong>, setelah itu pergi.</p></div>
+</div>
+</section>
+
+<section id="aturan" class="scroll-mt-nav space-y-3">
+<h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">2. Crimefighting Rules</h2>
+<ul class="list-disc list-inside text-sm text-slate-300 space-y-1.5">
+<li>Pilih 5 Superpower Cards untuk memulai. Tiap villain punya 5 kartu sendiri, bisa ada yang kembar.</li>
+<li>Pelajari kartu yang dipakai villain, biar tahu counter-nya. Baca INFO kartu sebelum bertarung, saat bertarung tidak bisa dicek.</li>
+<li>Kartu tidak bisa dimainkan 2 giliran berturut-turut, dia istirahat 1 giliran. Makanya strategi umumnya selang-seling 2 kartu.</li>
+<li>Kartumu dan kartu lawan jalan bersamaan. Kalau elemenmu menang, kartu lawan batal dan cuma kartumu yang berefek.</li>
+<li>Fire vs Lightning dan Ice vs Muscle tidak saling berinteraksi, kedua kartu sama-sama berefek.</li>
+<li>Tujuannya menurunkan Life villain ke 0 sebelum Life-mu habis.</li>
+<li>Menang, kalah, atau kabur di tengah, 5 kartu yang kamu pilih tetap habis terpakai.</li>
+</ul>
+</section>
+
+<section id="elemen" class="scroll-mt-nav space-y-4">
+<h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">3. Elemen &amp; Counter</h2>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="elemen-grid"></div>
+<p class="text-sm text-slate-300">Ingat urutannya: <strong>Fire &gt; Muscle &gt; Lightning &gt; Ice &gt; Fire</strong>.</p>
+</section>
+
+<section id="kartu" class="scroll-mt-nav space-y-4">
+<h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">4. Superpower Cards</h2>
+<div id="kartu-grid" class="grid sm:grid-cols-2 gap-3.5"></div>
+</section>
+
+<section id="villains" class="scroll-mt-nav space-y-4">
+<div class="flex flex-wrap items-end justify-between gap-3 border-b border-slate-800 pb-2">
+<div><h2 class="text-xl sm:text-2xl font-bold">5. Villains</h2>
+<p class="text-sm text-slate-400">Health 8, cuma pakai 1 elemen. Bawa 2 kartu counter, selang-seling sampai kalah.</p></div>
+<span id="villain-count" class="text-xs px-2.5 py-1 rounded-full bg-space-850 border border-slate-700 text-rose-300"></span></div>
+<div id="villains-grid" class="grid sm:grid-cols-2 gap-3.5"></div>
+</section>
+
+<section id="supervillains" class="scroll-mt-nav space-y-4">
+<h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">6. Supervillains</h2>
+<p class="text-sm text-slate-300">Muncul acak dari Crime Wave, Henchman, atau Crime in Progress. Health lebih besar dan kartunya campuran.</p>
+<div id="super-grid" class="grid sm:grid-cols-2 gap-3.5"></div>
+</section>
+
+<section id="event" class="scroll-mt-nav space-y-4">
+<h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">7. Event Supervillains</h2>
+<div id="event-grid" class="grid sm:grid-cols-2 gap-3.5"></div>
+</section>
+
+<section id="pencapaian" class="scroll-mt-nav space-y-4 pb-8">
+<h2 class="text-xl sm:text-2xl font-bold border-b border-slate-800 pb-2">8. Achievements</h2>
+<div class="grid sm:grid-cols-3 gap-4">
+<div class="p-4 rounded-xl bg-space-900 border border-slate-800"><h3 class="font-semibold text-white">Crime Fighter</h3>
+<p class="mt-1 text-sm text-slate-300">Kalahkan villain apa pun.</p></div>
+<div class="p-4 rounded-xl bg-space-900 border border-slate-800"><h3 class="font-semibold text-white">Savior Of The City</h3>
+<p class="mt-1 text-sm text-slate-300">Kalahkan 100 villain.</p></div>
+<div class="p-4 rounded-xl bg-space-900 border border-slate-800"><h3 class="font-semibold text-white">Hacked The Server</h3>
+<p class="mt-1 text-sm text-slate-300">Kalahkan Almighty Seth dan Devil Ham.</p></div>
+</div>
+</section>
+</main>
+</div>
+
+<script>
+const ELEMENTS=[
+['Fire','Muscle','Ice',['Flame On!','Incinerate','Overheat','Liquify','Heat Vision']],
+['Ice','Fire','Lightning',['Ice Shards','Frost Breath','Frozen Mirror','Puddle','Ice Barrier']],
+['Lightning','Ice','Muscle',['Shocking Fist','Megawatt Pulse','Thunderstorm','Overcharge','Resuscitate']],
+['Muscle','Lightning','Fire',['Super Strength','Crush','Enrage','Regeneration','Super Speed']]];
+
+const CARDS=[
+['Heat Vision','Fire','1 damage.'],
+['Incinerate','Fire','Damage besar, 2 damage lawan Muscle.'],
+['Flame On!','Fire','Heal / bertahan, nambah giliran.'],
+['Liquify','Fire','Melelehkan kartu lawan, dipakai buat buang kartu berbahaya villain.'],
+['Overheat','Fire','Pasangan Incinerate lawan Big Bertha, selang-seling.'],
+['Ice Shards','Ice','1 damage.'],
+['Frost Breath','Ice','Membekukan lawan, kartu andalan lawan Supervillain.'],
+['Frozen Mirror','Ice','1 damage. Kalau lawan pakai Fire, kartunya tidak dibatalkan tapi dipantulkan balik.'],
+['Puddle','Ice','Kartu Ice pendukung.'],
+['Ice Barrier','Ice','Pertahanan Ice, ditembus Lightning.'],
+['Shocking Fist','Lightning','1 damage.'],
+['Megawatt Pulse','Lightning','2 damage, tapi recharge 2 giliran.'],
+['Thunderstorm','Lightning','Pasangan Shocking Fist lawan Jimmy Snow.'],
+['Overcharge','Lightning','Kartu Lightning-mu +1 damage permanen. Hilang kalau kena kartu Muscle.'],
+['Resuscitate','Lightning','Kartu Lightning pendukung / heal.'],
+['Super Strength','Muscle','1 damage.'],
+['Crush','Muscle','3 damage kalau villain main Lightning.'],
+['Enrage','Muscle','Nambah damage kartu Muscle berikutnya.'],
+['Regeneration','Muscle','Heal, nambah giliran.'],
+['Super Speed','Muscle','1 damage, giliran berikutnya kamu lihat kartu lawan duluan. Recharge 2 giliran.']];
+
+const VILLAINS=[
+['The Firebug','8','Fire',['Flame On!','Incinerate','Overheat','Liquify','Heat Vision'],
+ ['Frozen Mirror','Ice Shards','3 kartu lain bebas'],
+ 'Pakai Frozen Mirror lalu Ice Shards, selang-seling terus sampai kalah. Semua kartunya Fire, jadi kartu Ice-mu membatalkan kartunya.'],
+['Jimmy Snow','8','Ice',['Ice Shards','Ice Barrier','Puddle','Frost Breath','Frozen Mirror'],
+ ['Thunderstorm','Shocking Fist','3 kartu lain bebas'],
+ 'Pakai Thunderstorm lalu Shocking Fist, selang-seling terus sampai kalah. Semua kartunya Ice.'],
+['Big Bertha','8','Muscle',['Super Strength','Crush','Enrage','Super Speed','Regeneration'],
+ ['Overheat','Incinerate','3 kartu lain bebas'],
+ 'Pakai Overheat lalu Incinerate, selang-seling terus sampai kalah. Semua kartunya Muscle.'],
+['Shockinator','8','Lightning',['Shocking Fist','Megawatt Pulse','Thunderstorm','Overcharge','Resuscitate'],
+ ['Enrage','Crush','3 kartu lain bebas'],
+ 'Bawa 2 kartu Muscle yang ada damage-nya, selang-seling terus sampai kalah. Semua kartunya Lightning.'],
+['Kat 5','-','Lightning + Ice',['Thunderstorm','Megawatt Pulse','Kartu Lightning & Ice lainnya'],
+ ['Shocking Fist','Thunderstorm','Overcharge','Megawatt Pulse','Resuscitate'],
+ 'Mainkan berurutan: Overcharge, Thunderstorm, Megawatt Pulse, Thunderstorm, Shocking Fist, Thunderstorm.']];
+
+const SUPER=[
+['Ms. Terry','14','Acak semua elemen',['5 kartu acak, beda tiap pertarungan'],
+ ['Incinerate','Megawatt Pulse','Frozen Mirror','Regeneration','Super Speed'],
+ 'Mainkan Super Speed buat lihat kartu berikutnya, lalu counter elemennya: Ice lawan Fire, Fire lawan Muscle, Muscle lawan Lightning, Lightning lawan Ice. Ulangi sampai kalah. Drop khusus: Anubis Mask, Villain Portrait - Ms. Terry, Blanket Cape.'],
+['Dr. Destructo','14','Fire + Lightning + Death Ray',['Death Ray (3 damage)','Kartu Fire & Lightning'],
+ ['Frost Breath','Super Speed','Kartu counter lainnya'],
+ 'Pakai Frost Breath buat membekukan dia, lalu Super Speed buat mengintip kartu berikutnya dan counter. Hati-hati Death Ray-nya 3 damage.'],
+['Z. Everett Koop','12','Ice + Lightning',['Ice Shards','Ice Barrier','g-Virus ×2','Shocking Fist'],
+ ['Incinerate','Flame On!','3 kartu Lightning lainnya'],
+ 'Lightning mengalahkan Ice-nya dan menembus Ice Barrier. Selang-seling kartu Lightning damage-mu.']];
+
+const EVENT=[
+["Paddy O'Malice",'15',"St. Patrick's Week: BLARNEY1-9 atau Crime Wave (chance)",
+ ['Lucky Shot','Liquify','Frost Breath','Enrage','Thunderstorm'],
+ ['Incinerate','Overheat','Frozen Mirror','Regeneration','Kartu Lightning apa pun'],
+ 'Selalu usahakan main Regeneration biar health penuh. Kalau dia pakai Frost Breath, balas Overheat lalu Incinerate di giliran berikutnya. Reward: Superhero Uniform - Emerald, Villain Portrait, Super Logo - Shamrock, Superpower - Lucky Shot, Actual Leprechaun Hat, dll.'],
+['Bunny Barko','15','Easter Week: Crime Wave (chance) atau Cursed Jet Engine',
+ ['Egg Shield','Frost Breath','Frozen Mirror','Crush','Super Speed'],
+ ['Frost Breath','Megawatt Pulse','Kartu Fire apa pun','Kartu Lightning apa pun','Regeneration'],
+ 'Mulai Frost Breath (dia tidak bisa memblokir kartu ini), lalu Megawatt Pulse. Kalau dia pakai Egg Shield, tetap Megawatt Pulse. Reward: Superhero Uniform - Pink, Villain Portrait, Super Logo - Bunny, Superpower - Egg Shield, Dark Bunny Mask, Claws of Barko, dll.'],
+['El Peligro','15','Cinco De Mayo Week: Crime Wave (chance) atau Luchador Announcer',
+ ['Atomic Backbreaker','Frozen Mirror','Super Strength','Super Speed','Shocking Fist'],
+ ['Liquify','Frost Breath','Frozen Mirror','Super Speed','Regeneration'],
+ 'Pakai Super Speed, coba Liquify Shocking Fist-nya. Setelah Shocking Fist hilang, ulangi Frost Breath dan Frozen Mirror sampai mati. Kalau dia pakai Atomic Backbreaker, pakai Regeneration. Reward: Henchman, Luchador set, Villain Portrait, Superpower - Atomic Backbreaker, dll.'],
+['Pine-Fresh','15','Super Pineapple Party: Crime Wave (chance) atau Pineapple Air Freshener',
+ ['Pineapple Spear','Flame On!','Frost Breath','Super Speed','Overcharge'],
+ ['Incinerate','Overheat','Crush','Regeneration','Thunderstorm'],
+ 'Pakai Thunderstorm dulu, lalu Overheat dan Incinerate. Saat dia exhausted, kartu berikutnya Overcharge, balas pakai Crush. Health rendah pakai Regeneration. Reward: set Pineapple, Superpower - Pineapple Spear, Villain Portrait, Pineapple Head, dll.']];
+
+let searchQuery='';
+const $=id=>document.getElementById(id);
+const match=(...parts)=>{const q=searchQuery.toLowerCase();
+ return !q||parts.flat().join(' ').toLowerCase().includes(q)};
+
+$('elemen-grid').innerHTML=ELEMENTS.map(([e,beats,countered])=>
+ `<div class="p-4 rounded-xl bg-space-900 border border-slate-800 text-center">
+ <div class="font-bold text-white">${e}</div>
+ <div class="mt-1 text-xs text-slate-300">Mengalahkan <strong>${beats}</strong></div>
+ <div class="text-xs text-slate-400">Kalah dari ${countered}</div></div>`).join('');
+
+function villainCard([name,hp,elem,uses,bring,method]){
+ return `<article class="p-4 rounded-xl bg-space-900 border border-slate-800 space-y-2.5">
+ <div class="flex flex-wrap items-center justify-between gap-2">
+ <h3 class="font-semibold text-white">${name}</h3>
+ <span class="text-xs px-2 py-0.5 rounded-full bg-space-850 border border-slate-700 text-rose-300">HP ${hp} • ${elem}</span></div>
+ <div><div class="text-xs font-semibold uppercase text-slate-400">Kartu yang dia pakai</div>
+ <div class="mt-1 flex flex-wrap gap-1.5">${uses.map(c=>`<span class="step-chip">${c}</span>`).join('')}</div></div>
+ <div><div class="text-xs font-semibold uppercase text-slate-400">Kartu yang dibawa</div>
+ <div class="mt-1 flex flex-wrap gap-1.5">${bring.map((c,i)=>`<span class="step-chip">${i+1}. ${c}</span>`).join('')}</div></div>
+ <p class="text-sm text-slate-300">${method}</p></article>`}
+
+function renderCards(){
+ const f=CARDS.filter(c=>match(c));
+ $('kartu-grid').innerHTML=f.map(([n,e,d])=>
+ `<article class="p-4 rounded-xl bg-space-900 border border-slate-800 space-y-1">
+ <div class="flex items-center justify-between gap-2"><h3 class="font-semibold text-sm text-white">${n}</h3>
+ <span class="step-chip">${e}</span></div><p class="text-sm text-slate-300">${d}</p></article>`).join('')
+ ||'<p class="text-sm text-slate-400 col-span-full">Tidak ada kartu yang cocok.</p>'}
+function renderList(id,data,empty){
+ const f=data.filter(v=>match(v));
+ $(id).innerHTML=f.map(villainCard).join('')
+ ||`<p class="text-sm text-slate-400 col-span-full">${empty}</p>`;
+ return f.length}
+function renderAll(){
+ renderCards();
+ const n=renderList('villains-grid',VILLAINS,'Tidak ada villain yang cocok.');
+ $('villain-count').textContent=`${n} / ${VILLAINS.length} villain`;
+ renderList('super-grid',SUPER,'Tidak ada supervillain yang cocok.');
+ renderList('event-grid',EVENT,'Tidak ada event supervillain yang cocok.')}
+function setSearch(v){searchQuery=v;
+ if($('global-search').value!==v)$('global-search').value=v;
+ if($('mobile-search').value!==v)$('mobile-search').value=v;
+ renderAll()}
+
+$('global-search').addEventListener('input',e=>setSearch(e.target.value));
+$('mobile-search').addEventListener('input',e=>setSearch(e.target.value));
+
+const htmlEl=document.documentElement;
+function syncTheme(){const dark=htmlEl.classList.contains('dark');
+ $('theme-label').textContent=dark?'Mode Terang':'Mode Gelap';
+ document.body.className=(dark?'bg-space-950 text-slate-100':'bg-slate-50 text-slate-900')+' antialiased'}
+$('theme-toggle').addEventListener('click',()=>{htmlEl.classList.toggle('dark');
+ try{localStorage.setItem('crime-theme',htmlEl.classList.contains('dark')?'dark':'light')}catch(_){}
+ syncTheme()});
+$('mobile-menu-btn').addEventListener('click',()=>{
+ $('sidebar').classList.toggle('hidden');$('sidebar').classList.toggle('mb-6')});
+try{if(localStorage.getItem('crime-theme')==='light')htmlEl.classList.remove('dark')}catch(_){}
+syncTheme();renderAll();
+</script>
+</body>
+</html>
